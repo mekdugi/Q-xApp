@@ -1,0 +1,149 @@
+AQ {"circuit": "circuit_scalable_v2 AQ, Round7, lambda 3", "seed": 9, "physical_qubits": [116, 117, 120, 121, 122, 123, 124, 125, 126, 127, 136, 137, 141, 142, 143, 144, 145, 146, 147, 148], "cz": 4577, "duration_us": 328.76800000000003, "instructions": 19385, "count_ops": {"sx": 9028, "cz": 4577, "rz": 3191, "delay": 2426, "x": 148, "measure": 15}}
+core seconds 292814
+  noisy shots 960 aux_zero 0.0219 aux_zero_infeasible 16 mean_hamming 7.198
+    aux: hits 5 yield 0.521% [0.169,1.211] distinct 5 optimal/shot 0.000% [0.000,0.384] mean_quality 31.79 reach16 0.000 median_shots16 None shots16@95% None distinct@114 0.57 best@114 15.80%
+    label: hits 208 yield 21.667% [19.099,24.410] distinct 53 optimal/shot 0.833% [0.360,1.635] mean_quality 37.5 reach16 1.000 median_shots16 85.0 shots16@95% 118 distinct@114 20.03 best@114 93.14%
+  ideal shots 20000 aux_zero 0.3941 aux_zero_infeasible 0 mean_hamming 4.006
+    aux: hits 7882 yield 39.410% [38.732,40.091] distinct 52 optimal/shot 9.440% [9.038,9.854] mean_quality 84.37 reach16 1.000 median_shots16 151.0 shots16@95% 248 distinct@114 13.74 best@114 100.00%
+    label: hits 15785 yield 78.925% [78.353,79.488] distinct 54 optimal/shot 9.440% [9.038,9.854] mean_quality 59.91 reach16 1.000 median_shots16 28.0 shots16@95% 38 distinct@114 37.36 best@114 100.00%
+
+{
+ "optimum_utility": 41.11,
+ "feasible_labels": 54,
+ "AQ": {
+  "circuit": {
+   "circuit": "circuit_scalable_v2 AQ, Round7, lambda 3",
+   "seed": 9,
+   "physical_qubits": [
+    116,
+    117,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    136,
+    137,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148
+   ],
+   "cz": 4577,
+   "duration_us": 328.76800000000003,
+   "instructions": 19385,
+   "count_ops": {
+    "sx": 9028,
+    "cz": 4577,
+    "rz": 3191,
+    "delay": 2426,
+    "x": 148,
+    "measure": 15
+   }
+  },
+  "simulated_core_seconds": 292813.71400000004,
+  "noisy": {
+   "shots": 960,
+   "mean_hamming_of_15": 7.197916666666667,
+   "aux_zero": 0.021875,
+   "aux_zero_but_infeasible": 16,
+   "aux": {
+    "hits": 5,
+    "yield_pct": 0.5208333333333334,
+    "yield_ci_pct": [
+     0.16932294156161515,
+     1.2112347059625055
+    ],
+    "distinct_all": 5,
+    "optimal_shots": 0,
+    "optimal_per_shot_pct": 0.0,
+    "optimal_per_shot_ci_pct": [
+     0.0,
+     0.3835209490712123
+    ],
+    "mean_quality_of_accepted_pct": 31.78788615908538,
+    "reach_16_share": 0.0,
+    "median_shots_for_16": null,
+    "shots_for_16_at_95pct": null,
+    "mean_distinct_114": 0.573,
+    "mean_best_quality_114_pct": 15.803198735100949
+   },
+   "label": {
+    "hits": 208,
+    "yield_pct": 21.666666666666668,
+    "yield_ci_pct": [
+     19.09867750740401,
+     24.409715675865744
+    ],
+    "distinct_all": 53,
+    "optimal_shots": 8,
+    "optimal_per_shot_pct": 0.8333333333333334,
+    "optimal_per_shot_ci_pct": [
+     0.36044094157052403,
+     1.6353649659461695
+    ],
+    "mean_quality_of_accepted_pct": 37.500467788110704,
+    "reach_16_share": 1.0,
+    "median_shots_for_16": 85.0,
+    "shots_for_16_at_95pct": 118,
+    "mean_distinct_114": 20.03,
+    "mean_best_quality_114_pct": 93.1379834590124
+   }
+  },
+  "ideal": {
+   "shots": 20000,
+   "mean_hamming_of_15": 4.00625,
+   "aux_zero": 0.3941,
+   "aux_zero_but_infeasible": 0,
+   "aux": {
+    "hits": 7882,
+    "yield_pct": 39.41,
+    "yield_ci_pct": [
+     38.73184929769512,
+     40.091230538738095
+    ],
+    "distinct_all": 52,
+    "optimal_shots": 1888,
+    "optimal_per_shot_pct": 9.44,
+    "optimal_per_shot_ci_pct": [
+     9.038200044326251,
+     9.853634208479251
+    ],
+    "mean_quality_of_accepted_pct": 84.36799271867686,
+    "reach_16_share": 1.0,
+    "median_shots_for_16": 151.0,
+    "shots_for_16_at_95pct": 248,
+    "mean_distinct_114": 13.7395,
+    "mean_best_quality_114_pct": 100.0
+   },
+   "label": {
+    "hits": 15785,
+    "yield_pct": 78.925,
+    "yield_ci_pct": [
+     78.3530865735807,
+     79.4884932240015
+    ],
+    "distinct_all": 54,
+    "optimal_shots": 1888,
+    "optimal_per_shot_pct": 9.44,
+    "optimal_per_shot_ci_pct": [
+     9.038200044326251,
+     9.853634208479251
+    ],
+    "mean_quality_of_accepted_pct": 59.90889342753171,
+    "reach_16_share": 1.0,
+    "median_shots_for_16": 28.0,
+    "shots_for_16_at_95pct": 38,
+    "mean_distinct_114": 37.3635,
+    "mean_best_quality_114_pct": 100.0
+   }
+  }
+ }
+}

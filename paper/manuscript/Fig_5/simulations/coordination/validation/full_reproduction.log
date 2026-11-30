@@ -1,0 +1,210 @@
+{"source_TS_assignment_equivalence_cases": 300, "cases_with_tied_utilities": 150, "all_assignments_identical": true}
+10/100 networks; 2.0s
+20/100 networks; 3.7s
+30/100 networks; 5.4s
+40/100 networks; 7.3s
+50/100 networks; 9.2s
+60/100 networks; 11.0s
+70/100 networks; 12.9s
+80/100 networks; 14.7s
+90/100 networks; 16.5s
+100/100 networks; 17.9s
+{
+  "summary": [
+    {
+      "condition": "original_ids",
+      "method": "hungarian_minimal_repair",
+      "network_order_cases": 100,
+      "base_local_percent": 91.64984782790643,
+      "base_initial_percent": 64.82985383155751,
+      "local_top1_percent_of_exact": 98.37771504582233,
+      "initial_percent": 69.89763782448632,
+      "coordinated_percent": 92.8490446798133,
+      "mean_pool_size": 16.0,
+      "stored_only_resolved_percent": 36.0
+    },
+    {
+      "condition": "original_ids",
+      "method": "ue_order_id",
+      "network_order_cases": 100,
+      "base_local_percent": 76.55777946856067,
+      "base_initial_percent": 77.67938430126384,
+      "local_top1_percent_of_exact": 87.66504150136889,
+      "initial_percent": 81.56772335072638,
+      "coordinated_percent": 89.30358943961136,
+      "mean_pool_size": 16.0,
+      "stored_only_resolved_percent": 97.0
+    },
+    {
+      "condition": "original_ids",
+      "method": "pairswap_local_search",
+      "network_order_cases": 100,
+      "base_local_percent": 91.17415304695388,
+      "base_initial_percent": 65.02453950852329,
+      "local_top1_percent_of_exact": 91.17415304695388,
+      "initial_percent": 65.02453950852329,
+      "coordinated_percent": 89.04875572114265,
+      "mean_pool_size": 16.0,
+      "stored_only_resolved_percent": 62.0
+    },
+    {
+      "condition": "uniform_global_permutation",
+      "method": "hungarian_minimal_repair",
+      "network_order_cases": 2000,
+      "base_local_percent": 91.64984782790644,
+      "base_initial_percent": 64.82985383155751,
+      "local_top1_percent_of_exact": 98.38085474678314,
+      "initial_percent": 69.9003025631725,
+      "coordinated_percent": 92.8505794596047,
+      "mean_pool_size": 16.0,
+      "stored_only_resolved_percent": 36.0
+    },
+    {
+      "condition": "uniform_global_permutation",
+      "method": "ue_order_id",
+      "network_order_cases": 2000,
+      "base_local_percent": 76.46579768992419,
+      "base_initial_percent": 51.1416432605902,
+      "local_top1_percent_of_exact": 87.6165474953061,
+      "initial_percent": 64.3792362766236,
+      "coordinated_percent": 81.85399866579581,
+      "mean_pool_size": 16.0,
+      "stored_only_resolved_percent": 29.9
+    },
+    {
+      "condition": "uniform_global_permutation",
+      "method": "pairswap_local_search",
+      "network_order_cases": 2000,
+      "base_local_percent": 91.17415304695388,
+      "base_initial_percent": 65.02453950852328,
+      "local_top1_percent_of_exact": 91.17415304695388,
+      "initial_percent": 65.02453950852328,
+      "coordinated_percent": 89.04875572114265,
+      "mean_pool_size": 16.0,
+      "stored_only_resolved_percent": 62.0
+    }
+  ],
+  "metadata": {
+    "networks": 100,
+    "random_orders_per_network": 20,
+    "includes_original_order": true,
+    "local_constructions": 63000,
+    "validated_pool_candidates": 1008000,
+    "local_search_cases": 21000,
+    "local_search_changed_cases": 0,
+    "local_search_accepted_actions": 0,
+    "unchanged_hungarian_and_local_search_match_archived_metrics": true,
+    "ue_order_rule": "original UE ID order; no utility or density sorting; best feasible O-RU with lowest-index tie",
+    "pool_size_range": [
+      16,
+      16
+    ],
+    "exact_oracle_blocked_during_generation": true,
+    "coordinator": "unchanged gap coordination including conflict-UE deletion completion",
+    "elapsed_seconds": 18.342755899997428,
+    "source_sha256": {
+      "minimal_repair_hungarian.py": "1861d8e740eea6851e1b32a70b1f606110666f13e7398d789c5f372478f00c54",
+      "pairswap_local_search.py": "67a3a0e046092ada91197249822b49d7e720148f41180ba900c059966d8473ee",
+      "evaluation.py": "d050fe001d4c9dd9a2a0861da3a137c8ea614544e3862de248ebbe1280863e46",
+      "workload.py": "4e3ad746829edfa7f6d1b739a76e50c5e4e21de88e07ddd2e989fc7508e891a2",
+      "coordinator.py": "58e79d6438a782240d784686a6ba85f293a6587207437f1f009e3be8ccf93031",
+      "hungarian_neighborhood.py": "95d3cbc13cdbbfaa0daf0402467e341d26a8ea997b645728a4f5e9343d8bcdec",
+      "ue_id_order.py": "9be2bb389c933d59ac24d0e8a167415c214719cc07f543f693dbf23d4df076cd"
+    }
+  }
+}
+Frozen baselines: 10/100 networks; 1.0s
+Frozen baselines: 20/100 networks; 1.8s
+Frozen baselines: 30/100 networks; 2.6s
+Frozen baselines: 40/100 networks; 3.4s
+Frozen baselines: 50/100 networks; 4.2s
+Frozen baselines: 60/100 networks; 5.0s
+Frozen baselines: 70/100 networks; 5.9s
+Frozen baselines: 80/100 networks; 6.7s
+Frozen baselines: 90/100 networks; 7.5s
+Frozen baselines: 100/100 networks; 8.2s
+{
+  "networks": 100,
+  "raw_rows": 1900,
+  "centralized_DP_matches_configuration_MILP": true,
+  "all_means_and_CIs_match_archived_figure": true,
+  "maximum_absolute_difference": 0.0,
+  "elapsed_seconds": 8.231896352001058
+}
+{
+  "number_of_methods": 8,
+  "ue_order": "Fig.4 original UE ID order, without utility or utility/PRB sorting",
+  "local_search": "source-defined utility link-order start plus up to three strict-improvement move/swap passes",
+  "common_neighborhood_and_pool_cap": "unchanged one/two-UE neighborhood, P=16",
+  "raw_data_sha256": "41dd783c8bb4bf9c06a97e4e1c1acf23c77115976852d8563c9024d5ad434ded",
+  "networks": 100,
+  "random_orders_per_network": 20,
+  "original_ID_cases_excluded_from_plotted_average": true,
+  "all_other_curve_coordinates_unchanged": true,
+  "simulation_rerun_for_plot": false,
+  "ue_order_color": "#56B4E9",
+  "local_search_color": "#1F5FBF",
+  "coordination_arrow_y": 60.0,
+  "coordination_text_y": 60.7,
+  "legend": "compact centered frame, three groups",
+  "curves": {
+    "qxapp_p8": {
+      "initial": 71.08502246656587,
+      "final": 94.03324487305868
+    },
+    "qxapp_p16": {
+      "initial": 71.08502246656587,
+      "final": 96.36513059862214
+    },
+    "qxapp_p32": {
+      "initial": 71.08502246656587,
+      "final": 98.20208903442493
+    },
+    "exact_topp_p16": {
+      "initial": 71.08502246656587,
+      "final": 96.36043074074831
+    },
+    "ue_order_nbhd_p16": {
+      "initial": 64.3792362766236,
+      "final": 81.85399866579581
+    },
+    "local_search_nbhd_p16": {
+      "initial": 65.02453950852329,
+      "final": 89.04875572114265
+    },
+    "fixed_priority_conmit": {
+      "initial": 69.93297615278833,
+      "final": 85.88217310668117
+    },
+    "negotiation_conmit": {
+      "initial": 69.93297615278833,
+      "final": 96.78677077378286
+    }
+  }
+}
+{
+  "mode": "all",
+  "input_files_verified": 32,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "workers": 4,
+  "experiment_rows_verified": {
+    "raw.csv": 6300,
+    "local.csv": 63000,
+    "summary.csv": 6,
+    "paired_differences.csv": 6
+  },
+  "port_verification": {
+    "source_TS_assignment_equivalence_cases": 300,
+    "cases_with_tied_utilities": 150,
+    "all_assignments_identical": true
+  },
+  "figure_coordinates_verified": 23,
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  },
+  "elapsed_seconds": 34.936748475996865,
+  "all_checks_passed": true
+}

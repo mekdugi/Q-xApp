@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-18",
+  "inputs": 7927,
+  "classical_assignments_reexecuted": 23781,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "ue_order": "UE ID order, no utility/density sorting; choose highest-utility available target; lowest target ID ties",
+  "local_search": "unchanged link_swap: utility link-order start; up to 3 first-improvement relocation/swap passes; no restarts, neutral moves, or repair",
+  "hungarian": "exact capacity-slot matching for unit-demand Fig.4; no Fig.5 PRB repair",
+  "q_xapp": "Original Fig.4 Proposed results reused and relabelled; no new quantum execution in this update. See metadata.json for original run provenance.",
+  "local_search_source_sha256": "67a3a0e046092ada91197249822b49d7e720148f41180ba900c059966d8473ee",
+  "input_file_sha256": "c7f297177158f4d860794f394078993bcd4651f61e5e8ededdffdb6d468fe25f",
+  "original_results_sha256": "84069cf642094a28e4410708e1373852c481f46e1d1fbbfaed8c443740d5a1e3",
+  "normalization": "mean of per-input 100 * utility / exact feasible optimum; 0/0 = 100",
+  "checks": {
+    "every_input_hash_matches": true,
+    "all_classical_assignments_feasible": true,
+    "original_ue_order_and_hungarian_scores_reproduced": true,
+    "reference_classical_scores_reproduced": true,
+    "reference_local_search_assignments_reproduced": true,
+    "hungarian_equals_exhaustive_optimum": true,
+    "q_xapp_scores_unchanged": true
+  }
+}

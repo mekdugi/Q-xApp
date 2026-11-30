@@ -1,0 +1,14 @@
+dill==0.4.1
+mpmath==1.3.0
+numpy==1.26.4
+psutil==7.2.2
+python-dateutil==2.9.0.post0
+qiskit==1.2.4
+qiskit-aer==0.15.1
+rustworkx==0.18.0
+scipy==1.17.1
+six==1.17.0
+stevedore==5.9.0
+symengine==0.13.0
+sympy==1.14.0
+typing_extensions==4.16.0

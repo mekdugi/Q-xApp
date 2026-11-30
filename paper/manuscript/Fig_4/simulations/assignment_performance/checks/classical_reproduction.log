@@ -1,0 +1,16 @@
+COMMAND: python update_four_methods.py
+TS  UE-order     95.692894907% (n=1060)
+TS  Local search 99.743957536% (n=1060)
+TS  Q-xApp       99.955741951% (n=1060)
+TS  Hungarian    100.000000000% (n=1060)
+QoS UE-order     96.360380208% (n=6561)
+QoS Local search 98.770697372% (n=6561)
+QoS Q-xApp       100.000000000% (n=6561)
+QoS Hungarian    100.000000000% (n=6561)
+NES UE-order     93.493858691% (n=306)
+NES Local search 100.000000000% (n=306)
+NES Q-xApp       100.000000000% (n=306)
+NES Hungarian    100.000000000% (n=306)
+Verified all 23,781 classical assignments and retained 7,927 Q-xApp records.
+COMMAND: python plot_fig4.py --variant both
+Saved both standalone and integrated Fig.4 variants.

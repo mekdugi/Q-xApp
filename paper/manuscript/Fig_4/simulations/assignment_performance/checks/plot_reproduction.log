@@ -1,0 +1,2 @@
+COMMAND: python plot_fig4.py --variant both
+Saved both standalone and integrated Fig.4 variants.

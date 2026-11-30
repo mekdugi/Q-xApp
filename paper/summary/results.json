@@ -1,0 +1,589 @@
+{
+ "rows": [
+  {
+   "item": "shots S",
+   "value": 22,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "t_circuit per shot (ms)",
+   "value": 0.458,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": "seed 9, 114392 dt"
+  },
+  {
+   "item": "t_init/rep per shot (ms)",
+   "value": 0.252,
+   "source": "Fez snapshot: reset 1,584 ns + rep_delay 250 us",
+   "note": ""
+  },
+  {
+   "item": "S x t_circuit (ms)",
+   "value": 10.066,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "S x t_init/rep (ms)",
+   "value": 5.535,
+   "source": "22 x 0.251584",
+   "note": ""
+  },
+  {
+   "item": "quantum computation (ms)",
+   "value": 15.601,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "T_Q total (ms)",
+   "value": 52.061,
+   "source": "0.06 + 36 + 5.535 + 10.067 + 0.40",
+   "note": ""
+  },
+  {
+   "item": "CZ per copy (6 copies)",
+   "value": 4840,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "physical qubits per copy / 6 copies",
+   "value": 120,
+   "source": "17 logical + 3 CZ-reducing ancillas",
+   "note": ""
+  },
+  {
+   "item": "DMA parameter transfer (ms)",
+   "value": 0.0014,
+   "source": "Irtija Sec. V.4 (1.3 us + payload / 19.2 GB/s)",
+   "note": "288 input-dependent RZ x 8 B = 2304 B"
+  },
+  {
+   "item": "copies 1: shots",
+   "value": 132,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 1: time per shot (ms)",
+   "value": 0.329,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 1: total with initialization and repetition delay (ms)",
+   "value": 76.648,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 2: shots",
+   "value": 66,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 2: time per shot (ms)",
+   "value": 0.345,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 2: total with initialization and repetition delay (ms)",
+   "value": 39.364,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 3: shots",
+   "value": 44,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 3: time per shot (ms)",
+   "value": 0.356,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 3: total with initialization and repetition delay (ms)",
+   "value": 26.723,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 4: shots",
+   "value": 33,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 4: time per shot (ms)",
+   "value": 0.364,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 4: total with initialization and repetition delay (ms)",
+   "value": 20.314,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 5: shots",
+   "value": 27,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 5: time per shot (ms)",
+   "value": 0.482,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 5: total with initialization and repetition delay (ms)",
+   "value": 19.796,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 6: shots",
+   "value": 22,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 6: time per shot (ms)",
+   "value": 0.458,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 6: total with initialization and repetition delay (ms)",
+   "value": 15.601,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 7: shots",
+   "value": 19,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 7: time per shot (ms)",
+   "value": 0.597,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "copies 7: total with initialization and repetition delay (ms)",
+   "value": 16.132,
+   "source": "analysis/circuit/reuse_path_v2_rsweep.csv (best of 16 seeds)",
+   "note": ""
+  },
+  {
+   "item": "constraint-only time per shot, 6 copies (ms)",
+   "value": 0.385,
+   "source": "analysis/circuit/constraint_only_r6.json",
+   "note": "seed 7"
+  },
+  {
+   "item": "feasibility yield under Fez noise (%)",
+   "value": 21.667,
+   "source": "fez_noise_rows_v2/AQ_rows.jsonl (960 Aer shots)",
+   "note": ""
+  },
+  {
+   "item": "feasibility yield noise-free (%)",
+   "value": 78.925,
+   "source": "analysis/circuit/fez_noise_v2_shots.json",
+   "note": ""
+  },
+  {
+   "item": "outcomes for 16 distinct at 95 % (Fez noise)",
+   "value": 118,
+   "source": "analysis/circuit/fez_noise_v2_report.txt",
+   "note": ""
+  },
+  {
+   "item": "P(16 distinct within 132 outcomes) (%)",
+   "value": 98.616,
+   "source": "pool_size_shots.json (100,000 replays)",
+   "note": ""
+  },
+  {
+   "item": "noise-free outcomes at 95 %",
+   "value": 38.0,
+   "source": "pool_size_shots.json",
+   "note": ""
+  },
+  {
+   "item": "noise-free shots",
+   "value": 7,
+   "source": "ceil(38 / 6)",
+   "note": ""
+  },
+  {
+   "item": "noise-free quantum time (ms)",
+   "value": 4.964,
+   "source": "7 x (0.4576 + 0.2516)",
+   "note": ""
+  },
+  {
+   "item": "P=4: utility (% of optimum)",
+   "value": 91.089,
+   "source": "analysis/pool_sweep/results/topk_raw.csv",
+   "note": ""
+  },
+  {
+   "item": "P=4: shots",
+   "value": 7,
+   "source": "analysis/pool_shots/pool_size_shots.json",
+   "note": ""
+  },
+  {
+   "item": "P=4: pool construction probability (%)",
+   "value": 98.66,
+   "source": "pool_size_shots.json",
+   "note": ""
+  },
+  {
+   "item": "P=4: conflicts resolved with stored alternatives (%)",
+   "value": 46.364,
+   "source": "topk_raw.csv: measured_switches / (measured + completion switches)",
+   "note": ""
+  },
+  {
+   "item": "P=8: utility (% of optimum)",
+   "value": 94.033,
+   "source": "analysis/pool_sweep/results/topk_raw.csv",
+   "note": ""
+  },
+  {
+   "item": "P=8: shots",
+   "value": 12,
+   "source": "analysis/pool_shots/pool_size_shots.json",
+   "note": ""
+  },
+  {
+   "item": "P=8: pool construction probability (%)",
+   "value": 98.83,
+   "source": "pool_size_shots.json",
+   "note": ""
+  },
+  {
+   "item": "P=8: conflicts resolved with stored alternatives (%)",
+   "value": 71.17,
+   "source": "topk_raw.csv: measured_switches / (measured + completion switches)",
+   "note": ""
+  },
+  {
+   "item": "P=16: utility (% of optimum)",
+   "value": 96.365,
+   "source": "analysis/pool_sweep/results/topk_raw.csv",
+   "note": ""
+  },
+  {
+   "item": "P=16: shots",
+   "value": 22,
+   "source": "analysis/pool_shots/pool_size_shots.json",
+   "note": ""
+  },
+  {
+   "item": "P=16: pool construction probability (%)",
+   "value": 98.62,
+   "source": "pool_size_shots.json",
+   "note": ""
+  },
+  {
+   "item": "P=16: conflicts resolved with stored alternatives (%)",
+   "value": 86.653,
+   "source": "topk_raw.csv: measured_switches / (measured + completion switches)",
+   "note": ""
+  },
+  {
+   "item": "P=32: utility (% of optimum)",
+   "value": 98.202,
+   "source": "analysis/pool_sweep/results/topk_raw.csv",
+   "note": ""
+  },
+  {
+   "item": "P=32: shots",
+   "value": 50,
+   "source": "analysis/pool_shots/pool_size_shots.json",
+   "note": ""
+  },
+  {
+   "item": "P=32: pool construction probability (%)",
+   "value": 98.76,
+   "source": "pool_size_shots.json",
+   "note": ""
+  },
+  {
+   "item": "P=32: conflicts resolved with stored alternatives (%)",
+   "value": 95.181,
+   "source": "topk_raw.csv: measured_switches / (measured + completion switches)",
+   "note": ""
+  },
+  {
+   "item": "crossing with Hungarian (with enc/dec)",
+   "value": 19,
+   "source": "runtime_classical/simulations/complexity_encdec.json",
+   "note": ""
+  },
+  {
+   "item": "crossing with pair-swap (with enc/dec)",
+   "value": 24,
+   "source": "runtime_classical/simulations/complexity_encdec.json",
+   "note": ""
+  },
+  {
+   "item": "crossing with pair-swap (circuit only)",
+   "value": 23,
+   "source": "runtime_classical/simulations/complexity_encdec.json",
+   "note": ""
+  },
+  {
+   "item": "crossing with sequential greedy (with enc/dec)",
+   "value": null,
+   "source": "runtime_classical/simulations/complexity_encdec.json",
+   "note": "none: sequential greedy is fastest over the whole range"
+  },
+  {
+   "item": "pair-swap ops / N^2 at the crossover N = 24",
+   "value": 31.917,
+   "source": "complexity_classical.local_blocks (P = 3)",
+   "note": "29.9 at N=19, 33.4 at N=27; swap term alone 20.6 N^2 at N=24"
+  },
+  {
+   "item": "Hungarian ops / N^3",
+   "value": 2.0,
+   "source": "complexity_classical.t_exact",
+   "note": ""
+  },
+  {
+   "item": "sequential greedy ops / NM (scan)",
+   "value": 8.0,
+   "source": "complexity_classical.greedy_blocks",
+   "note": ""
+  },
+  {
+   "item": "crossing TS (with enc/dec)",
+   "value": 19,
+   "source": "runtime_use_cases/simulations/complexity_usecases.json",
+   "note": ""
+  },
+  {
+   "item": "crossing TS (circuit only)",
+   "value": 19,
+   "source": "runtime_use_cases/simulations/complexity_usecases.json",
+   "note": ""
+  },
+  {
+   "item": "crossing QoS-RO (with enc/dec)",
+   "value": 22,
+   "source": "runtime_use_cases/simulations/complexity_usecases.json",
+   "note": ""
+  },
+  {
+   "item": "crossing QoS-RO (circuit only)",
+   "value": 22,
+   "source": "runtime_use_cases/simulations/complexity_usecases.json",
+   "note": ""
+  },
+  {
+   "item": "crossing NES (with enc/dec)",
+   "value": 27,
+   "source": "runtime_use_cases/simulations/complexity_usecases.json",
+   "note": ""
+  },
+  {
+   "item": "crossing NES (circuit only)",
+   "value": 27,
+   "source": "runtime_use_cases/simulations/complexity_usecases.json",
+   "note": ""
+  },
+  {
+   "item": "enc+dec share of quantum time at N = 19 (%)",
+   "value": 7.281,
+   "source": "complexity_classical",
+   "note": ""
+  },
+  {
+   "item": "qubits 4 UE x 3 O-RU, C=2",
+   "value": 17,
+   "source": "formula",
+   "note": ""
+  },
+  {
+   "item": "max UEs, 120 qubits, M=4",
+   "value": 37,
+   "source": "formula with C = ceil(N/M)",
+   "note": ""
+  },
+  {
+   "item": "max UEs, 120 qubits, M=8",
+   "value": 28,
+   "source": "formula with C = ceil(N/M)",
+   "note": ""
+  },
+  {
+   "item": "max UEs, 156 qubits, M=4",
+   "value": 49,
+   "source": "formula with C = ceil(N/M)",
+   "note": ""
+  },
+  {
+   "item": "max UEs, 156 qubits, M=8",
+   "value": 37,
+   "source": "formula with C = ceil(N/M)",
+   "note": ""
+  },
+  {
+   "item": "max UEs, 1000 qubits, M=4",
+   "value": 329,
+   "source": "formula with C = ceil(N/M)",
+   "note": ""
+  },
+  {
+   "item": "max UEs, 1000 qubits, M=8",
+   "value": 247,
+   "source": "formula with C = ceil(N/M)",
+   "note": ""
+  },
+  {
+   "item": "Q-xApp max gap (%)",
+   "value": 0.044,
+   "source": "Fig_4 assignment_performance_summary.csv (TS 1,060 / QoS 6,561 / NES 306 inputs)",
+   "note": ""
+  },
+  {
+   "item": "pair-swap max gap (%)",
+   "value": 1.229,
+   "source": "same",
+   "note": ""
+  },
+  {
+   "item": "sequential greedy min gap (%)",
+   "value": 3.64,
+   "source": "same",
+   "note": ""
+  },
+  {
+   "item": "sequential greedy max gap (%)",
+   "value": 6.506,
+   "source": "same",
+   "note": ""
+  },
+  {
+   "item": "Fig.5 qxapp_p16 at 1+delta_c (%)",
+   "value": 96.365,
+   "source": "Fig_5 coordination/output/Fig5_coordination_data.csv",
+   "note": ""
+  },
+  {
+   "item": "Fig.5 exact_topp_p16 at 1+delta_c (%)",
+   "value": 96.36,
+   "source": "Fig_5 coordination/output/Fig5_coordination_data.csv",
+   "note": ""
+  },
+  {
+   "item": "Fig.5 local_search_nbhd_p16 at 1+delta_c (%)",
+   "value": 89.049,
+   "source": "Fig_5 coordination/output/Fig5_coordination_data.csv",
+   "note": ""
+  },
+  {
+   "item": "Fig.5 ue_order_nbhd_p16 at 1+delta_c (%)",
+   "value": 81.854,
+   "source": "Fig_5 coordination/output/Fig5_coordination_data.csv",
+   "note": ""
+  },
+  {
+   "item": "Fig.5 fixed_priority_conmit at 1+delta_c (%)",
+   "value": 85.882,
+   "source": "Fig_5 coordination/output/Fig5_coordination_data.csv",
+   "note": ""
+  },
+  {
+   "item": "negotiation ConMit at L=7 (%)",
+   "value": 95.777,
+   "source": "same",
+   "note": ""
+  },
+  {
+   "item": "negotiation ConMit at L=8 (%)",
+   "value": 96.645,
+   "source": "same",
+   "note": ""
+  },
+  {
+   "item": "uncoordinated utility at L=1, min (%)",
+   "value": 64.379,
+   "source": "same",
+   "note": ""
+  },
+  {
+   "item": "uncoordinated utility at L=1, max (%)",
+   "value": 71.085,
+   "source": "same",
+   "note": ""
+  }
+ ],
+ "copy_table": [
+  {
+   "copies": 1,
+   "seed": 9,
+   "shots": 132,
+   "shot_ms": 0.32908,
+   "total_ms": 76.64764799999999
+  },
+  {
+   "copies": 2,
+   "seed": 15,
+   "shots": 66,
+   "shot_ms": 0.344844,
+   "total_ms": 39.364247999999996
+  },
+  {
+   "copies": 3,
+   "seed": 4,
+   "shots": 44,
+   "shot_ms": 0.35575199999999996,
+   "total_ms": 26.722783999999994
+  },
+  {
+   "copies": 4,
+   "seed": 14,
+   "shots": 33,
+   "shot_ms": 0.364004,
+   "total_ms": 20.314404
+  },
+  {
+   "copies": 5,
+   "seed": 2,
+   "shots": 27,
+   "shot_ms": 0.481608,
+   "total_ms": 19.796184
+  },
+  {
+   "copies": 6,
+   "seed": 9,
+   "shots": 22,
+   "shot_ms": 0.457568,
+   "total_ms": 15.601344000000001
+  },
+  {
+   "copies": 7,
+   "seed": 9,
+   "shots": 19,
+   "shot_ms": 0.597448,
+   "total_ms": 16.131608
+  }
+ ]
+}

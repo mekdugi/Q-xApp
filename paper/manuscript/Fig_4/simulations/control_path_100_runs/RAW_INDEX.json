@@ -1,0 +1,57 @@
+[
+  {
+    "source_directory": "qxapp_runs/fig4_weighted_100_20260730",
+    "file_count": 2004,
+    "total_bytes": 1773924781,
+    "historical_run_tree_digest": "83b6f6a86a91722a2bcb95578cb22c33832b329128fb515098efe326a53a1fb8",
+    "archive": "fig4_weighted_100_20260730.tar.xz",
+    "archive_bytes": 164695956,
+    "archive_sha256": "75cf0c9061555656e9a9c423120643003a2a7bbe9f95fc12b54745e4e86a462e",
+    "parts": [
+      {
+        "path": "fig4_weighted_100_20260730.tar.xz.part001",
+        "bytes": 47185920,
+        "sha256": "8c2d91e9912eef5aa3c373f64153b719d4f732e527313b9c8e54fbddbc005295"
+      },
+      {
+        "path": "fig4_weighted_100_20260730.tar.xz.part002",
+        "bytes": 47185920,
+        "sha256": "73e96c22515e0e1611638451378e50605e549f6a3e61a599289d9e412250bb92"
+      },
+      {
+        "path": "fig4_weighted_100_20260730.tar.xz.part003",
+        "bytes": 47185920,
+        "sha256": "f7d2bca72eee29b368688bef784ff706168749909400ab8da4a96e0bb9708d64"
+      },
+      {
+        "path": "fig4_weighted_100_20260730.tar.xz.part004",
+        "bytes": 23138196,
+        "sha256": "651c2b97de7a80aba4170a8eec406979404c35c58b99e6028905ae4defba1486"
+      }
+    ]
+  },
+  {
+    "source_directory": "qxapp_runs/gui_full_trace_final_20260730_191313",
+    "file_count": 20,
+    "total_bytes": 17879288,
+    "archive": "gui_full_trace_final_20260730_191313.tar.gz",
+    "archive_bytes": 2603265,
+    "archive_sha256": "403b0d56ba5f72b0cb61909d1333429b5a53f6c696330f0a97d220101a053122"
+  },
+  {
+    "source_directory": "qxapp_runs/gui_power_accuracy_final_20260730_184129",
+    "file_count": 20,
+    "total_bytes": 17724428,
+    "archive": "gui_power_accuracy_final_20260730_184129.tar.gz",
+    "archive_bytes": 2585069,
+    "archive_sha256": "4f36dc0f84e977417a520830e683a2ca38baba5650dcde3ed74053c25dd5132e"
+  },
+  {
+    "source_directory": "qxapp_runs/gui_power_envelope_final_20260730_185257",
+    "file_count": 20,
+    "total_bytes": 17938688,
+    "archive": "gui_power_envelope_final_20260730_185257.tar.gz",
+    "archive_bytes": 2610492,
+    "archive_sha256": "652ab1fa5d5d504fd46472650e58848a9c2c029d9325abd7f906a05bb7e79e0e"
+  }
+]

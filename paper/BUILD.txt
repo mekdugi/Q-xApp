@@ -1,0 +1,40 @@
+How the Q-xApp figures are built
+
+Manuscript Figs. 1-5
+
+Open code/Figures.pptx in a figure folder and edit the slide with the figure number. The file holds the same five slides in every folder. The slide components are assignment_performance.svg, network_responses.svg, campus_map.png, and simulator.png for Fig. 4 and coordination.svg for Fig. 5. The experiment code and inputs of Figs. 4 and 5 are in their simulations/ folders.
+
+Manuscript figure files
+
+Fig_X.eps is the submitted file and Fig_X.pdf is a single-page PDF made from it. code/Figures.pptx is the editable source kept in all five folders.
+
+To export the EPS again from the final PDF, run the following in the figure folder, with X replaced by the figure number.
+
+    python code/export_eps.py Fig_X.pdf reproduced/Fig_X.eps
+
+Use Fig_X.eps or manuscript/QxApp_Fig_1-5_EPS.zip when the original EPS is needed. Converting the PDF again can change the PostScript commands and the file hash.
+
+Additional results
+
+Run the commands below in the code/ folder of each result. The objective_amplification plotter writes files with the original names, so run it on a working copy.
+
+objective_amplification   python plot_aq_label.py --seed 20261111
+    Reads assignment_counts.csv and summary.json of the 132-sample run with seed 20261111 and draws both panels.
+runtime_classical         python export_vector.py reproduced
+    Draws the runtime curves of Q-xApp (with encoding and decoding; circuit only dotted) and the classical methods.
+runtime_use_cases         python export_vector.py reproduced
+    Draws the runtime curves of the three use cases.
+coordination_qos_nes      python pool_heuristics/plot_pools.py --out reproduced
+    Draws the figure from two QoS/NES candidate-pool summary CSVs and two ConMit aggregate CSVs.
+
+The coordination plot of Fig. 5 is drawn by manuscript/Fig_5/simulations/coordination/pool16/make_pool16.py. Its curve and legend layout are stored in manuscript/Fig_5/simulations/coordination_artwork.svg, and export_formats.py exports it to PDF, PNG, and EPS.
+
+EPS export of the additional results
+
+Run the following in each folder, with NAME replaced by the folder name.
+
+    python code/export_eps.py NAME.pdf reproduced/NAME.eps
+
+NAME.pdf is the vector figure. Where NAME_plot.pdf exists, it is the PDF written directly by the plotting program. EPS export needs Poppler (pdftops) and Ghostscript (gs). The output bytes depend on the converter versions.
+
+runtime_classical and runtime_use_cases need Python, NumPy, Matplotlib, fontTools, Brotli, Inkscape, and Ghostscript. The format conversion of Fig. 5 needs Inkscape and Poppler.

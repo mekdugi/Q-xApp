@@ -1,0 +1,72 @@
+{
+  "failed_attempts": [
+    {
+      "seed": 3,
+      "attempt": 1
+    },
+    {
+      "seed": 60,
+      "attempt": 1
+    },
+    {
+      "seed": 67,
+      "attempt": 1
+    },
+    {
+      "seed": 68,
+      "attempt": 1
+    },
+    {
+      "seed": 69,
+      "attempt": 1
+    },
+    {
+      "seed": 76,
+      "attempt": 1
+    },
+    {
+      "seed": 80,
+      "attempt": 1
+    }
+  ],
+  "retries": [
+    {
+      "seed": 3,
+      "attempt": 2,
+      "started": "2026-07-30T21:17:20+09:00"
+    },
+    {
+      "seed": 60,
+      "attempt": 2,
+      "started": "2026-07-31T04:56:49+09:00"
+    },
+    {
+      "seed": 67,
+      "attempt": 2,
+      "started": "2026-07-31T05:59:42+09:00"
+    },
+    {
+      "seed": 68,
+      "attempt": 2,
+      "started": "2026-07-31T06:20:11+09:00"
+    },
+    {
+      "seed": 69,
+      "attempt": 2,
+      "started": "2026-07-31T06:36:33+09:00"
+    },
+    {
+      "seed": 76,
+      "attempt": 2,
+      "started": "2026-07-31T07:40:24+09:00"
+    },
+    {
+      "seed": 80,
+      "attempt": 2,
+      "started": "2026-07-31T08:20:46+09:00"
+    }
+  ],
+  "completed_seeds": 100,
+  "failed_attempt_detail_logs_preserved": false,
+  "scope": "batch.log records status; deleted attempt-specific ns3/xapp/ric logs were not recovered"
+}

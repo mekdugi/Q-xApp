@@ -1,0 +1,207 @@
+{
+  "mode": "all",
+  "input_files_verified": 32,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "workers": 4,
+  "experiment_rows_verified": {
+    "raw.csv": 6300,
+    "local.csv": 63000,
+    "summary.csv": 6,
+    "paired_differences.csv": 6
+  },
+  "baseline_verification": {
+    "networks": 100,
+    "raw_rows": 1900,
+    "centralized_DP_matches_configuration_MILP": true,
+    "all_means_and_CIs_match_archived_figure": true,
+    "maximum_absolute_difference": 0.0,
+    "comparisons": [
+      {
+        "method": "qxapp_p8",
+        "stage": "1.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "qxapp_p8",
+        "stage": "1.5",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "qxapp_p16",
+        "stage": "1.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "qxapp_p16",
+        "stage": "1.5",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "qxapp_p32",
+        "stage": "1.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "qxapp_p32",
+        "stage": "1.5",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "exact_topp_p16",
+        "stage": "1.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "exact_topp_p16",
+        "stage": "1.5",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "fixed_priority_conmit",
+        "stage": "1.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "fixed_priority_conmit",
+        "stage": "1.5",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "negotiation_conmit",
+        "stage": "1.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "negotiation_conmit",
+        "stage": "2.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "negotiation_conmit",
+        "stage": "3.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "negotiation_conmit",
+        "stage": "4.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "negotiation_conmit",
+        "stage": "5.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "negotiation_conmit",
+        "stage": "6.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "negotiation_conmit",
+        "stage": "7.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "negotiation_conmit",
+        "stage": "8.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      },
+      {
+        "method": "negotiation_conmit",
+        "stage": "9.0",
+        "differences": {
+          "mean_percent": 0.0,
+          "ci95_lower": 0.0,
+          "ci95_upper": 0.0
+        }
+      }
+    ],
+    "elapsed_seconds": 8.231896352001058
+  },
+  "port_verification": {
+    "source_TS_assignment_equivalence_cases": 300,
+    "cases_with_tied_utilities": 150,
+    "all_assignments_identical": true
+  },
+  "figure_coordinates_verified": 23,
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  },
+  "elapsed_seconds": 34.936748475996865,
+  "all_checks_passed": true
+}

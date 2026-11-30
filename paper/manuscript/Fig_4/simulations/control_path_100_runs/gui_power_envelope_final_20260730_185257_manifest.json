@@ -1,0 +1,110 @@
+{
+  "source_directory": "qxapp_runs/gui_power_envelope_final_20260730_185257",
+  "files": [
+    {
+      "path": "on_rng1/DlPdcpStats.txt",
+      "bytes": 11347,
+      "sha256": "6d30f79cc7a3353fb19262dba4cc82674f05890e78048c9d7e8d3ff59413c643"
+    },
+    {
+      "path": "on_rng1/DlRlcStats.txt",
+      "bytes": 13036,
+      "sha256": "8250f45ad1f423bbc843a03401d433a8e30d1931bd9bc3c7271fd8afa464a959"
+    },
+    {
+      "path": "on_rng1/cu-cp-cell-2.txt",
+      "bytes": 17187,
+      "sha256": "782c9c7df918bf50be9043d990470f96bd61fdcd8a73ce4e3320296dfe2c453d"
+    },
+    {
+      "path": "on_rng1/cu-cp-cell-3.txt",
+      "bytes": 7785,
+      "sha256": "3d3701e4bdacc9df1faad98deddf818d2a5fcb62ded1f534787974fbc965b8ab"
+    },
+    {
+      "path": "on_rng1/cu-cp-cell-4.txt",
+      "bytes": 10129,
+      "sha256": "0238b5ad014102c73bf9d271c56e052ed6d6dc663519c05852829267345beb3f"
+    },
+    {
+      "path": "on_rng1/energyfilecell2.csv",
+      "bytes": 6034061,
+      "sha256": "cbb78ac45133e9eb5e83d395fc5e86e2a7084b82dd473b064b9f08680aacd063"
+    },
+    {
+      "path": "on_rng1/energyfilecell3.csv",
+      "bytes": 5143029,
+      "sha256": "bf668ed1dc524be1afc201494d19934e7d5cf16c03ae5b6a8ccf519e2173a849"
+    },
+    {
+      "path": "on_rng1/energyfilecell4.csv",
+      "bytes": 6085468,
+      "sha256": "87d7eedc91da735aed1435c7273123180abe90a0b4c613825067adb996e118e3"
+    },
+    {
+      "path": "on_rng1/manifest.txt",
+      "bytes": 717,
+      "sha256": "c30dc2779a9861c95c8ba3d8bab7e12aa3eac763666bb0dfb403bdc960c84fb9"
+    },
+    {
+      "path": "on_rng1/ns3.txt",
+      "bytes": 562575,
+      "sha256": "2b13755c34b3b6611989f8b1723e23eadf326e7f69753536b8aef7f2f6f5adfa"
+    },
+    {
+      "path": "on_rng1/qxapp_result.json",
+      "bytes": 452,
+      "sha256": "130ca0881d065c45efabefde92c5d3db2bf46fc2aeb659668ca6b7d183d7de48"
+    },
+    {
+      "path": "on_rng1/ric.txt",
+      "bytes": 12288,
+      "sha256": "240870e0942090715480f43960aaf031248482ef67e87352cd7b075ece628c13"
+    },
+    {
+      "path": "on_rng1/scheduler_weights.csv",
+      "bytes": 158,
+      "sha256": "c25ad34d862cf27c4989fc5f0b7a21b6f799401f720ec224bd3e9a5111a460dc"
+    },
+    {
+      "path": "on_rng1/smoke_summary.txt",
+      "bytes": 339,
+      "sha256": "cc46e45e991fcd1a3708a6f381f011db85c5eaf0504b6537da4231bec6b31da6"
+    },
+    {
+      "path": "on_rng1/xapp.txt",
+      "bytes": 40098,
+      "sha256": "ea35afac6e209c171f775008a82c52c28af87ac8ed7cf57722bb86b0dc053d3c"
+    },
+    {
+      "path": "on_rng1/xapp_a1_policy.txt",
+      "bytes": 2,
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "path": "on_rng1/xapp_mode.txt",
+      "bytes": 5,
+      "sha256": "6d1dbb9c582de44ad1dbc0d24eca4d831d8172bef0593680ecd24f6d0ce9def5"
+    },
+    {
+      "path": "on_rng1/xapp_qos_config.txt",
+      "bytes": 8,
+      "sha256": "2aa4f6f92c25924a1de1a32cbc3bd470dfa5ec48576e0c61f5a001ef2d69d847"
+    },
+    {
+      "path": "on_rng1/xapp_quantum.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "on_rng1/xapp_sleep_config.txt",
+      "bytes": 2,
+      "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+    }
+  ],
+  "file_count": 20,
+  "total_bytes": 17938688,
+  "archive": "gui_power_envelope_final_20260730_185257.tar.gz",
+  "archive_bytes": 2610492,
+  "archive_sha256": "652ab1fa5d5d504fd46472650e58848a9c2c029d9325abd7f906a05bb7e79e0e"
+}

@@ -1,0 +1,124 @@
+{
+ "c0_ns": 0.182,
+ "tau_ns": 12.5,
+ "encoding_ops": "17 NM + 6 N",
+ "decoding_ops": "(ceil(log2 M) + 7) N + 2 M",
+ "crossings_first_integer_N": {
+  "12.5": {
+   "exact": 19,
+   "local_P3": 24,
+   "ue_order": null
+  },
+  "50.0": {
+   "exact": 41,
+   "local_P3": 91,
+   "ue_order": null
+  }
+ },
+ "crossings_continuous_N": {
+  "12.5": {
+   "exact": 18.83,
+   "local_P3": 23.71,
+   "ue_order": null
+  },
+  "50.0": {
+   "exact": 40.2,
+   "local_P3": 90.22,
+   "ue_order": null
+  }
+ },
+ "crossings_circuit_only_first_integer_N": {
+  "12.5": {
+   "exact": 19,
+   "local_P3": 23,
+   "ue_order": 1874
+  },
+  "50.0": {
+   "exact": 40,
+   "local_P3": 86,
+   "ue_order": 9091
+  }
+ },
+ "table_us": [
+  {
+   "N": 4,
+   "qxapp_total": 0.42317200000000005,
+   "encoding": 0.029119999999999997,
+   "circuit": 0.3875,
+   "decoding": 0.006552,
+   "exact": 0.023296,
+   "local": 0.170716,
+   "ue_order": 0.019291999999999997
+  },
+  {
+   "N": 10,
+   "qxapp_total": 1.1556423272801166,
+   "encoding": 0.0728,
+   "circuit": 1.0675543272801167,
+   "decoding": 0.015288,
+   "exact": 0.364,
+   "local": 0.6830363643885099,
+   "ue_order": 0.047684
+  },
+  {
+   "N": 20,
+   "qxapp_total": 2.6109843510019575,
+   "encoding": 0.1456,
+   "circuit": 2.4355363510019576,
+   "decoding": 0.029848,
+   "exact": 2.912,
+   "local": 2.1413927287770202,
+   "ue_order": 0.09500399999999999
+  },
+  {
+   "N": 50,
+   "qxapp_total": 8.423124587903851,
+   "encoding": 0.8281000000000001,
+   "circuit": 7.502204587903852,
+   "decoding": 0.09282,
+   "exact": 45.5,
+   "local": 17.861118664569123,
+   "ue_order": 0.45591
+  },
+  {
+   "N": 100,
+   "qxapp_total": 20.658023544496103,
+   "encoding": 3.2032,
+   "circuit": 17.2509835444961,
+   "decoding": 0.20384,
+   "exact": 364.0,
+   "local": 79.42153465827649,
+   "ue_order": 1.6398199999999998
+  },
+  {
+   "N": 200,
+   "qxapp_total": 52.21634969673587,
+   "encoding": 12.5944,
+   "circuit": 39.17786969673586,
+   "decoding": 0.44408,
+   "exact": 2912.0,
+   "local": 340.323298633106,
+   "ue_order": 6.19164
+  },
+  {
+   "N": 400,
+   "qxapp_total": 138.86516406996213,
+   "encoding": 49.940799999999996,
+   "circuit": 87.96340406996214,
+   "decoding": 0.9609599999999999,
+   "exact": 23296.0,
+   "local": 1432.9065545324238,
+   "ue_order": 24.03128
+  },
+  {
+   "N": 1000,
+   "qxapp_total": 565.332470692542,
+   "encoding": 310.492,
+   "circuit": 252.25607069254193,
+   "decoding": 2.5844,
+   "exact": 364000.0,
+   "local": 9460.981789712749,
+   "ue_order": 147.4382
+  }
+ ]
+}

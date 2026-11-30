@@ -1,0 +1,6 @@
+[check] objective AQ vs reference qpy (A + one Q): fidelity=1.000000000000
+[ideal] constraint aux: P(acc)=0.995884773662 P(opt|acc)=0.018518518519 max|diff| vs CSV=1.58e-15 | label: P(acc)=0.995884773662 P(opt|acc)=0.018518518519
+[ideal] objective  aux: P(acc)=0.396987569097 P(opt|acc)=0.243293490332 max|diff| vs CSV=4.99e-15 | label: P(acc)=0.788250863273 P(opt|acc)=0.122530143390
+[sample] constraint total=132 kept=132 rejected=0 (aux-filter would keep 132) distinct=49 16th@22 optimum=4 (3.0303% of kept) top=00010010 x7 rank 30
+[sample] objective  total=132 kept=103 rejected=29 (aux-filter would keep 58) distinct=38 16th@26 optimum=15 (14.5631% of kept) top=10010000 x15 rank 1
+done (27s)

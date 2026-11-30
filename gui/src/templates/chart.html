@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Q-xApp Simulator</title>
+    <link rel="icon" href="/static/favicon.jpg" type="image/jpeg">
+    <script src="/static/vendor/chart-4.5.1.umd.min.js"></script>
+    <script src="/static/vendor/chartjs-plugin-datalabels-2.2.0.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+        :root {
+            color-scheme: dark;
+            --bg: #06080c;
+            --surface: #0c1016;
+            --panel: #111720;
+            --panel-raised: #151d28;
+            --input: #090d13;
+            --input-disabled: #1a2029;
+            --border: #293342;
+            --border-strong: #3a4759;
+            --text: #edf2f7;
+            --muted: #9ba8b8;
+            --accent: #b5233a;
+            --accent-hover: #d12d49;
+            --danger: #ff6672;
+            --chart-grid: rgba(184, 199, 218, 0.16);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html {
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(circle at 50% -20%, #18202c 0%, transparent 42%),
+                var(--bg);
+            color: var(--text);
+            font-family: 'Roboto', sans-serif;
+            overflow: auto;
+        }
+        #main-container {
+            width: 100%; min-height: 100%;
+            display: flex; flex-direction: column;
+            padding: 10px; gap: 8px;
+        }
+        #header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 20px;
+            background: rgba(8, 11, 16, 0.92);
+            border: 1px solid var(--border);
+            border-bottom: 2px solid var(--accent);
+            border-radius: 8px 8px 0 0;
+        }
+        #header-left, #header-right {
+            display: flex; align-items: center; gap: 15px;
+            background: #f5f2ed; border-radius: 6px;
+            padding: 4px 9px;
+        }
+        #header-left .logo-text {
+            font-size: 14px; font-weight: bold; color: var(--accent);
+            line-height: 1.2;
+        }
+        #header-center { text-align: center; flex: 1; }
+        #header-center h1 {
+            font-size: 24px; font-weight: 700; color: var(--text);
+            letter-spacing: 0.4px;
+        }
+        #header-center .header-buttons {
+            margin-top: 5px; display: flex; justify-content: center; gap: 10px;
+        }
+        .header-btn {
+            background: var(--accent); color: white;
+            padding: 6px 16px; border: none; border-radius: 4px;
+            cursor: pointer; font-size: 15px; font-weight: 600;
+        }
+        .header-btn:hover { background: var(--accent-hover); }
+        #header-right .logo-text {
+            font-size: 15px; font-weight: bold; color: #dce6f2;
+            text-align: right; line-height: 1.2;
+        }
+        #form-container {
+            display: none; background: var(--panel);
+            border: 1px solid var(--border); border-radius: 8px;
+            padding: 15px; margin: 5px 0;
+        }
+        #simulationForm {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 12px; font-size: 13px;
+        }
+        #simulationForm label { font-weight: 600; margin-bottom: 3px; color: var(--text); }
+        #simulationForm input, #simulationForm select {
+            padding: 6px; border-radius: 4px; border: 1px solid var(--border-strong);
+            background: var(--input); color: var(--text); width: 100%;
+        }
+        #simulationForm button {
+            padding: 8px; border-radius: 4px; border: none;
+            background: var(--accent); color: white; cursor: pointer; font-weight: bold;
+        }
+        #simulationForm button:disabled { background: #2b313b; color: #737e8d; cursor: not-allowed; }
+        #frameContainer {
+            display: block; background: var(--panel);
+            border: 1px solid var(--border); border-radius: 8px;
+            padding: 15px; margin: 5px 0;
+        }
+        select, input {
+            background: var(--input);
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+            border-radius: 4px;
+        }
+        #content-area {
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        /* ?capture mode: compact layout for 2-column paper figure
+           (keeps grid+charts side by side, narrows grid so charts stay legible) */
+        html.capture #grid-panel { width: 470px; }
+        html.capture .kpi-chart-box { height: 280px; }
+        html.capture .chart-title { font-size: 20px; }
+        html.capture .chart-legend li { font-size: 14px; }
+        html.capture .grid-legend { font-size: 16px; }
+        html.capture #grid-panel h3 { font-size: 15px; }
+        #grid-panel {
+            width: 530px; display: flex; flex-direction: column;
+            border: 1px solid var(--border); border-radius: 8px;
+            padding: 10px; background: var(--panel); flex-shrink: 0;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+        }
+        #grid-panel h3 { text-align: center; font-size: 16px; color: var(--text); margin-bottom: 5px; }
+        #grid-chart-container { position: relative; width: 100%; margin: 0 auto; }
+        #grid-chart-container canvas { }
+        .grid-legend {
+            display: flex; justify-content: center; gap: 5px;
+            padding: 1px 4px; font-size: 18px; font-weight: normal; flex-wrap: wrap; max-width: 280px;
+            border: 1px solid var(--border-strong); border-radius: 4px; background: var(--surface);
+            width: fit-content; margin: 3px auto 0;
+        }
+        .grid-legend-item { display: flex; align-items: center; gap: 2px; }
+        .grid-legend-color { width: 12px; height: 12px; display: inline-block; }
+        .chart-header {
+            display: flex; align-items: center; position: relative; margin-bottom: 3px;
+            flex: 0 0 auto;
+        }
+        .chart-title { font-size: 20px; font-weight: 700; color: var(--text); position: absolute; left: 50%; transform: translateX(-50%); }
+        .chart-legend { margin-left: auto; }
+        .chart-legend ul { display: flex; align-items: center; gap: 10px; margin: 0; padding: 3px 10px; list-style: none;
+            border: 1.5px solid var(--border-strong); border-radius: 5px; background: var(--surface); }
+        .chart-legend li { display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 18px; }
+        #kpi-panel {
+            flex: 1; display: flex; flex-direction: column; gap: 8px;
+        }
+        .kpi-row { display: flex; gap: 8px; flex: 1; }
+        .kpi-chart-box {
+            flex: 1; border: 1px solid var(--border); border-radius: 8px;
+            padding: 8px; background: var(--panel);
+            height: 300px; display: flex; flex-direction: column; min-height: 0;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+        }
+        .chart-canvas-wrap {
+            position: relative; flex: 1 1 auto; min-height: 0;
+        }
+        .chart-canvas-wrap canvas { width: 100% !important; height: 100% !important; display: block; }
+
+
+        .status-row {
+            display: flex; justify-content: center; align-items: center;
+            gap: 10px; font-size: 13px;
+        }
+        #desktop-statusbar {
+            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+            padding: 7px 13px; color: var(--muted); background: #080c12;
+            border: 1px solid var(--border); border-radius: 4px;
+            font-size: 12px; font-weight: 600; letter-spacing: 0.35px;
+        }
+        #desktop-statusbar .status-item {
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        #desktop-statusbar .status-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #55d17a; box-shadow: 0 0 8px rgba(85, 209, 122, 0.65);
+        }
+        #desktop-statusbar .status-spacer { flex: 1; }
+        #desktop-statusbar strong { color: var(--text); }
+    </style>
+</head>
+<body>
+<div id="main-container">
+    <div id="header">
+        <div id="header-left">
+            <img src="/static/korea_univ.gif" alt="Korea University" style="height: 50px;">
+        </div>
+        <div id="header-center">
+            <h1>Q-xApp Simulator</h1>
+            <div class="header-buttons">
+
+
+            </div>
+        </div>
+        <div id="header-right">
+            <img src="/static/lics_logo.png" alt="LICS" style="height: 45px;">
+        </div>
+    </div>
+
+    <div id="form-container">
+        <form id="simulationForm">
+            <div style="display:none">
+                <div style="display: flex; flex-direction: column;">
+                    <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                        <label for="flexric">Connect to FlexRIC:</label>
+                        <input type="checkbox" id="flexric" name="flexric" value="true" style="transform: scale(1.3); margin-left: 8px;">
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <label for="e2TermIp" style="margin-right: 8px;">e2TermIp:</label>
+                        <input type="text" id="e2TermIp" name="e2TermIp" value="127.0.0.1" disabled style="background-color: var(--input-disabled);">
+                    </div>
+                </div>
+            </div>
+            <div style="display:none"><label for="hoSinrDifference">hoSinrDifference (dB):</label><input type="number" id="hoSinrDifference" name="hoSinrDifference" value="3"></div>
+            <div style="display:none"><label for="indicationPeriodicity">indicationPeriodicity (s):</label><input type="number" id="indicationPeriodicity" name="indicationPeriodicity" value="1"></div>
+            <div style="display:none"><label for="simTime">simTime (s):</label><input type="number" id="simTime" name="simTime" value="1800"></div>
+            <div style="display:none"><label for="KPM_E2functionID">KPM_E2functionID:</label><input type="number" id="KPM_E2functionID" name="KPM_E2functionID" value="2"></div>
+            <div style="display:none"><label for="RC_E2functionID">RC_E2functionID:</label><input type="number" id="RC_E2functionID" name="RC_E2functionID" value="3"></div>
+            <div><label for="N_MmWaveEnbNodes">N_MmWaveEnbNodes:</label><input type="number" id="N_MmWaveEnbNodes" name="N_MmWaveEnbNodes" value="3"></div>
+            <div><label for="N_Ues">N_Ues:</label><input type="number" id="N_Ues" name="N_Ues" value="4"></div>
+            <div><label for="CenterFrequency">CenterFrequency (Hz):</label><input type="number" id="CenterFrequency" name="CenterFrequency" value="3.5e9"></div>
+            <div><label for="Bandwidth">Bandwidth (Hz):</label><input type="number" id="Bandwidth" name="Bandwidth" value="100e6"></div>
+            <div><label for="IntersideDistanceUEs">IntersideDistanceUEs (m):</label><input type="number" id="IntersideDistanceUEs" name="IntersideDistanceUEs" value="150"></div>
+            <div><label for="IntersideDistanceCells">IntersideDistanceCells (m):</label><input type="number" id="IntersideDistanceCells" name="IntersideDistanceCells" value="150"></div>
+            <div style="display:none">
+                <label for="scenario">Scenario:</label>
+                <select id="scenario" name="scenario" onchange="setFlags()"></select>
+                <div style="display:none; align-items: center; margin-top: 4px;">
+                    <label for="flags">Flags:</label>
+                    <input type="checkbox" id="flags" name="flags" value="true" style="transform: scale(1.3); margin-left: 8px;">
+                </div>
+            </div>
+            <div><label for="scenario-mode">Use Case:</label>
+                <select id="scenario-mode" onchange="switchScenario(this.value)">
+                    <option value="ts">Traffic Steering</option>
+                    <option value="nes">Network Energy Saving</option>
+                    <option value="qos">QoS-based Resource Allocation</option>
+                    <option value="auto">Auto (TS → QoS → NES)</option>
+                </select>
+            </div>
+            <div id="a1-policy-panel" style="display:flex; flex-direction:row; align-items:center; gap:8px;">
+                <label>Max UE per Cell:</label>
+                <select id="max-ue-per-cell" onchange="updateA1Policy()">
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <div id="sleep-oru-panel" style="display:none; flex-direction:row; align-items:center; gap:8px;">
+                <label>Sleep O-RU:</label>
+                <label style="margin-left:8px"><input type="radio" name="sleep-oru" value="2" onchange="updateSleepConfig()"> O-RU 1</label>
+                <label style="margin-left:8px"><input type="radio" name="sleep-oru" value="3" onchange="updateSleepConfig()"> O-RU 2</label>
+                <label style="margin-left:8px"><input type="radio" name="sleep-oru" value="4" onchange="updateSleepConfig()" checked> O-RU 3</label>
+            </div>
+            <div id="qos-config-panel" style="display:none; flex-direction:row; align-items:center; gap:8px;">
+                <label>5QI:</label>
+                <label>UE1:<select id="qos-ue-1"><option value="2" selected>2</option><option value="4">4</option><option value="7">7</option><option value="9">9</option></select></label>
+                <label>UE2:<select id="qos-ue-2"><option value="2">2</option><option value="4" selected>4</option><option value="7">7</option><option value="9">9</option></select></label>
+                <label>UE3:<select id="qos-ue-3"><option value="2">2</option><option value="4">4</option><option value="7" selected>7</option><option value="9">9</option></select></label>
+                <label>UE4:<select id="qos-ue-4"><option value="2">2</option><option value="4">4</option><option value="7">7</option><option value="9" selected>9</option></select></label>
+            </div>
+            <div style="grid-column: 1 / -1; display: flex; gap: 8px;">
+                <button type="button" onclick="sendForm('/start_simulation')" id="start_button">Start</button>
+                <button type="button" onclick="stopSim('/stop_simulation')" id="stop_button" disabled>Stop</button>
+                <button type="button" onclick="resetSim('/reset_simulation')" id="reset_button">Reset</button>
+            </div>
+            <div class="status-row" style="display:none">
+                <label>Status:</label>
+                <label id="status_label">off</label>
+                <label id="label_between_status_and_simid"></label>
+                <label id="simid_label" style="color: var(--accent-hover);"></label>
+            </div>
+            <div><label id="warning_label" style="color: var(--danger);"></label></div>
+        </form>
+    </div>
+
+    <div id="frameContainer" style="display:none"></div>
+
+
+    <div id="sim-info-bar" style="display:flex; flex-direction:column; padding:10px 20px; font-size:17px; color:var(--text); background:var(--surface); border:1px solid var(--border); border-bottom:2px solid var(--accent); gap:8px;">
+        <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+            <span style="font-weight:700; color:var(--text); font-size:18px;">Network Settings</span>
+            <span style="color:var(--muted);">|</span>
+            <span>O-RU: 3 (mmWave)</span>
+            <span>UE: 4</span>
+            <span>Bandwidth: 100 MHz</span>
+            <span>Center Freq: 3.5 GHz</span>
+            <span>ISD (UE): 150 m</span>
+            <span>ISD (Cell): 150 m</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
+            <span style="font-weight:700; color:white; background:var(--accent); padding:5px 12px; border-radius:4px; font-size:18px;">A1 Policy Manager</span>
+            <label style="font-weight:600;">Use Case:
+                <select id="scenario-mode-bar" onchange="switchScenario(this.value)" style="font-size:17px; padding:3px 6px; margin-left:4px;">
+                    <option value="ts">Traffic Steering</option>
+                    <option value="nes">Network Energy Saving</option>
+                    <option value="qos">QoS-based Resource Allocation</option>
+                    <option value="auto">Auto (TS → QoS → NES)</option>
+                </select>
+            </label>
+            <label id="ts-maxue-bar">Max UE/Cell: <select id="maxue-select" onchange="updateA1Policy()" style="font-size:15px;"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+            <span id="sleep-oru-bar" style="display:none;">
+                Sleep O-RU:
+                <label><input type="radio" name="sleep-oru-bar" value="2" onchange="updateSleepConfig()"> O-RU 1</label>
+                <label><input type="radio" name="sleep-oru-bar" value="3" onchange="updateSleepConfig()"> O-RU 2</label>
+                <label><input type="radio" name="sleep-oru-bar" value="4" onchange="updateSleepConfig()" checked> O-RU 3</label>
+            </span>
+            <span id="qos-config-bar" style="display:none;">
+                5QI:
+                <label>UE1:<select id="qos-ue-bar-1" onchange="updateQosConfig()" style="font-size:15px;"><option value="2" selected>2</option><option value="4">4</option><option value="7">7</option><option value="9">9</option></select></label>
+                <label>UE2:<select id="qos-ue-bar-2" onchange="updateQosConfig()" style="font-size:15px;"><option value="2">2</option><option value="4" selected>4</option><option value="7">7</option><option value="9">9</option></select></label>
+                <label>UE3:<select id="qos-ue-bar-3" onchange="updateQosConfig()" style="font-size:15px;"><option value="2">2</option><option value="4">4</option><option value="7" selected>7</option><option value="9">9</option></select></label>
+                <label>UE4:<select id="qos-ue-bar-4" onchange="updateQosConfig()" style="font-size:15px;"><option value="2">2</option><option value="4">4</option><option value="7">7</option><option value="9" selected>9</option></select></label>
+            </span>
+        </div>
+    </div>
+    <div id="content-area">
+        <div id="grid-panel">
+            <div id="grid-chart-container">
+                <canvas id="myChart"></canvas>
+            </div>
+            <div class="grid-legend">
+                <div class="grid-legend-item">
+                    <span class="grid-legend-color" style="background: #33aa33; clip-path: polygon(50% 0%, 0% 100%, 100% 100%);"></span>
+                    <span>O-RU 1</span>
+                </div>
+                <div class="grid-legend-item">
+                    <span class="grid-legend-color" style="background: #9933cc; clip-path: polygon(50% 0%, 0% 100%, 100% 100%);"></span>
+                    <span>O-RU 2</span>
+                </div>
+                <div class="grid-legend-item">
+                    <span class="grid-legend-color" style="background: #cc3333; clip-path: polygon(50% 0%, 0% 100%, 100% 100%);"></span>
+                    <span>O-RU 3</span>
+                </div>
+                <div class="grid-legend-item">
+                    <span class="grid-legend-color" style="background: #999; border-radius: 50%; width: 10px; height: 10px;"></span>
+                    <span>UE (color = connected O-RU)</span>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="kpi-panel">
+            <div class="kpi-row">
+                <div class="kpi-chart-box">
+                    <div class="chart-header"><span class="chart-title">UE Throughput</span><div id="sinr-legend" class="chart-legend"></div></div>
+                    <div class="chart-canvas-wrap"><canvas id="sinr-chart"></canvas></div>
+                </div>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi-chart-box">
+                    <div class="chart-header"><span class="chart-title">O-RU Power Consumption</span><div id="energy-legend" class="chart-legend"></div></div>
+                    <div class="chart-canvas-wrap"><canvas id="energy-chart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div id="desktop-statusbar" aria-label="Simulator status">
+        <span class="status-item"><span class="status-dot"></span><strong>LOCAL DASHBOARD</strong></span>
+        <span class="status-item">TOPOLOGY&nbsp; <strong>3 O-RU × 4 UE</strong></span>
+        <span class="status-item">ALLOCATION&nbsp; <strong>weighted-AA</strong></span>
+        <span class="status-spacer"></span>
+        <span class="status-item">USE CASE&nbsp; <strong id="runtime-mode">Traffic Steering</strong></span>
+    </div>
+
+</div>
+
+<script>
+    const host_ns3 = "{{ host_ns3 }}";
+    const DEFAULT_SCENARIO = 'scratch/scenario-zero-with_parallel_loging.cc';
+    const DEFAULT_SIMULATION_PARAMS = { flexric: 'true', flags: 'true', scenario: DEFAULT_SCENARIO };
+    const cellColors = { 1: '#5c8dff', 2: '#55d17a', 3: '#b276ff', 4: '#ff6672' };
+    const ueColors = ['#55d17a', '#b276ff', '#ff6672', '#5c8dff'];
+    const chartText = '#dce5ef';
+    const chartGrid = 'rgba(184,199,218,0.16)';
+    /* Fixed O-RU positions: triangular around center=(250,250), ISD=150 */
+    const fixedCellPos = { 2: {x:400,y:250}, 3: {x:175,y:380}, 4: {x:175,y:120} };
+
+    function toggleA1Manager() {
+        const form = document.getElementById('form-container');
+        const shouldShow = form.style.display === 'none' || form.style.display === '';
+        form.style.display = shouldShow ? 'block' : 'none';
+    }
+
+    var currentScenario = 'ts';
+    function switchScenario(mode) {
+        currentScenario = mode;
+        var headerSelect = document.getElementById("scenario-mode-header");
+        if (headerSelect) headerSelect.value = mode;
+        var barSelect = document.getElementById("scenario-mode-bar");
+        if (barSelect) barSelect.value = mode;
+        var isAuto = (mode === 'auto');
+        var tsMaxUe = document.getElementById("ts-maxue-bar");
+        if (tsMaxUe) tsMaxUe.style.display = (!isAuto && mode === 'ts') ? 'inline' : 'none';
+        var sleepBar = document.getElementById("sleep-oru-bar");
+        if (sleepBar) sleepBar.style.display = (!isAuto && mode === 'nes') ? 'inline' : 'none';
+        var qosBar = document.getElementById("qos-config-bar");
+        if (qosBar) qosBar.style.display = (!isAuto && mode === 'qos') ? 'inline' : 'none';
+        var sleepPanel = document.getElementById('sleep-oru-panel');
+        if (sleepPanel) sleepPanel.style.display = 'none';
+        var a1Panel = document.getElementById('a1-policy-panel');
+        if (a1Panel) a1Panel.style.display = 'none';
+        var qosPanel = document.getElementById('qos-config-panel');
+        if (qosPanel) qosPanel.style.display = 'none';
+        var runtimeMode = document.getElementById('runtime-mode');
+        if (runtimeMode) {
+            var runtimeLabels = {
+                ts: 'Traffic Steering',
+                nes: 'Network Energy Saving',
+                qos: 'QoS Resource Allocation',
+                auto: 'Auto Cycle'
+            };
+            runtimeMode.textContent = runtimeLabels[mode] || mode;
+        }
+        fetch("/switch_usecase", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({mode: mode})
+        }).then(function(r) { return r.json(); })
+        .then(function(d) { console.log("Switched to:", d.mode); });
+        if (mode === 'nes') updateSleepConfig();
+        if (mode === 'qos') updateQosConfig();
+        var throughputTitle = (mode === 'nes') ? 'Throughput (NES)' : (mode === 'qos') ? 'Throughput (QoS-RA)' : 'Throughput';
+        sinrChart.options.plugins.title.text = throughputTitle;
+        sinrChart.update();
+    }
+
+    function updateA1Policy() {
+        var val = (document.getElementById('maxue-select') || document.getElementById('max-ue-per-cell')).value;
+        document.getElementById('max-ue-per-cell').value = val;
+        document.getElementById('maxue-select').value = val;
+        fetch('/set_a1_policy', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({max_ue_per_cell: parseInt(val)})
+        });
+    }
+
+    function updateSleepConfig() {
+        var selected = document.querySelector('input[name="sleep-oru-bar"]:checked') || document.querySelector('input[name="sleep-oru"]:checked');
+        var sleepCells = selected ? [parseInt(selected.value)] : [];
+        fetch('/set_sleep_config', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({sleep_cells: sleepCells})
+        });
+        myChart.update();
+    }
+
+    function updateQosConfig() {
+        var fiveqi = [];
+        for (var i = 1; i <= 4; i++) {
+            var sel = document.getElementById('qos-ue-bar-' + i) || document.getElementById('qos-ue-' + i);
+            fiveqi.push(parseInt(sel.value));
+        }
+        /* Enforce no duplicates: revert to previous if conflict */
+        var unique = new Set(fiveqi);
+        if (unique.size < 4) {
+            alert('Each UE must have a unique 5QI value.');
+            var defaults = [2, 4, 7, 9];
+            for (var i = 1; i <= 4; i++) {
+                var sel = document.getElementById('qos-ue-bar-' + i) || document.getElementById('qos-ue-' + i);
+                sel.value = String(defaults[i - 1]);
+            }
+            fiveqi = defaults;
+        }
+        fetch('/set_qos_config', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({fiveqi: fiveqi})
+        });
+    }
+
+    document.getElementById('flexric').addEventListener('change', function() {
+        var e2f = document.getElementById('e2TermIp');
+        if (this.checked) { e2f.disabled = false; e2f.style.backgroundColor = ''; }
+        else { e2f.disabled = true; e2f.value = '127.0.0.1'; e2f.style.backgroundColor = 'var(--input-disabled)'; }
+    });
+
+    // Background map plugin
+    var mapImg = new Image();
+    mapImg.onload = function() {
+        if (typeof myChart !== 'undefined') myChart.update('none');
+    };
+    mapImg.src = '/static/univmap.png?v=' + Date.now();
+    var bgMapPlugin = {
+        id: 'bgMap',
+        beforeDraw: function(chart) {
+            if (chart.canvas.id !== 'myChart') return;
+            if (!mapImg.complete) return;
+            var ca = chart.chartArea;
+            if (!ca) return;
+            chart.ctx.save();
+            chart.ctx.fillStyle = '#0a0f16';
+            chart.ctx.fillRect(ca.left, ca.top, ca.right - ca.left, ca.bottom - ca.top);
+            chart.ctx.globalAlpha = 0.72;
+            chart.ctx.drawImage(mapImg, ca.left, ca.top, ca.right - ca.left, ca.bottom - ca.top);
+            chart.ctx.restore();
+        }
+    };
+
+    // Simulation Grid Chart
+    var ctx = document.getElementById('myChart').getContext('2d');
+    var myChart = new Chart(ctx, {
+        type: 'scatter',
+        data: {
+            datasets: [
+                {
+                    label: 'UEs', data: [], backgroundColor: [],
+                    borderWidth: 2, pointRadius: 8, pointStyle: 'circle',
+                    datalabels: {
+                        align: 'top', color: '#111111', font: { size: 14, weight: 'bold' },
+                        formatter: function(value) {
+                            var label = 'UE ' + (value.ue_id || '');
+                            if (currentScenario === 'qos' && qxappData && qxappData.drb_assignment) {
+                                var idx = (value.ue_id || 1) - 1;
+                                var da = qxappData.drb_assignment.find(function(x){ return x.ue === idx; });
+                                if (da && da.drb > 0) label += ' (5QI=' + da.fiveqi + ')';
+                            }
+                            return label;
+                        }, offset: 6
+                    }
+                },
+                {
+                    label: 'Cells', data: [], backgroundColor: [],
+                    borderWidth: 2, pointRadius: 22, pointStyle: 'triangle',
+                    datalabels: {
+                        align: 'top', color: '#111111', font: { size: 14, weight: 'bold' },
+                        formatter: function(value) {
+                            return value.bs_label || 'O-RU';
+                        }, offset: 12
+                    }
+                }
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: true, aspectRatio: 1,
+            animation: false,
+            scales: {
+                x: { type: 'linear', position: 'bottom', min: 0, max: 500,
+                    grid: { color: chartGrid }, ticks: { color: chartText, font: { size: 13 } }
+                },
+                y: { min: 0, max: 500,
+                    grid: { color: chartGrid }, ticks: { color: chartText, font: { size: 13 } }
+                }
+            },
+            plugins: {
+                legend: { display: false },
+                title: { display: true, text: 'Simulation Grid', color: chartText, font: { size: 20, weight: 'bold' } },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const dp = context.dataset.data[context.dataIndex];
+                            let label = context.dataset.label;
+                            if (dp.ue_id) label += ' ID:' + dp.ue_id;
+                            if (dp.cell_id) label += ' ID:' + dp.cell_id;
+                            label += ' (' + dp.x.toFixed(1) + ', ' + dp.y.toFixed(1) + ')';
+                            if (dp.type) label += ' [' + dp.type + ']';
+                            return label;
+                        }
+                    }
+                },
+                datalabels: { display: true }
+            }
+        },
+        plugins: [bgMapPlugin, ChartDataLabels]
+    });
+
+    // KPI chart factory
+    /* HTML Legend Plugin */
+    function getOrCreateLegendList(id) {
+        var c = document.getElementById(id);
+        var ul = c.querySelector('ul');
+        if (!ul) { ul = document.createElement('ul'); c.appendChild(ul); }
+        return ul;
+    }
+    var htmlLegendPlugin = {
+        id: 'htmlLegend',
+        afterUpdate: function(chart, args, options) {
+            if (!options.containerID) return;
+            var ul = getOrCreateLegendList(options.containerID);
+            while (ul.firstChild) ul.firstChild.remove();
+            var items = chart.options.plugins.legend.labels.generateLabels(chart);
+            items.forEach(function(item) {
+                var li = document.createElement('li');
+                li.onclick = function() { chart.setDatasetVisibility(item.datasetIndex, !chart.isDatasetVisible(item.datasetIndex)); chart.update(); };
+                var ds = chart.data.datasets[item.datasetIndex];
+                var ps = ds.pointStyle || 'circle';
+                var color = item.strokeStyle || item.fillStyle;
+                var box = document.createElement('span');
+                box.style.cssText = 'display:inline-block;width:8px;height:8px;background:'+color+';border-radius:50%;';
+                if (ps === 'rect') box.style.borderRadius = '1px';
+                else if (ps === 'triangle') { box.style.cssText = 'display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid '+color+';background:transparent;'; }
+                else if (ps === 'crossRot') { box.style.cssText = 'display:inline-block;width:10px;height:10px;background:transparent;position:relative;'; box.innerHTML = '<span style="position:absolute;left:4px;top:0;width:2px;height:10px;background:'+color+';transform:rotate(45deg);"></span><span style="position:absolute;left:4px;top:0;width:2px;height:10px;background:'+color+';transform:rotate(-45deg);"></span>'; }
+                var txt = document.createElement('span');
+                txt.textContent = item.text;
+                txt.style.textDecoration = item.hidden ? 'line-through' : '';
+                li.appendChild(box); li.appendChild(txt); ul.appendChild(li);
+            });
+        }
+    };
+
+    var MAX_HISTORY = 100;
+    var SIMULATION_TIME_MAX = 7.0;
+
+    function createLineChart(canvasId, title, yLabel, datasets, legendContainerId) {
+        var c = document.getElementById(canvasId).getContext('2d');
+        return new Chart(c, {
+            type: 'line',
+            data: {
+                labels: Array.from({length: MAX_HISTORY}, function(_, index) {
+                    return SIMULATION_TIME_MAX * index / (MAX_HISTORY - 1);
+                }),
+                datasets: datasets || []
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, animation: false, spanGaps: false,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Simulation time (s)', color: chartText, font: { size: 16, weight: 'bold' } },
+                        grid: { color: chartGrid },
+                        ticks: { color: chartText, font: { size: 14 },
+                            callback: function(value) {
+                                var seconds = Number(this.getLabelForValue(value));
+                                var rounded = Math.round(seconds);
+                                return Math.abs(seconds - rounded) < 0.04 ?
+                                    rounded : '';
+                            },
+                            autoSkip: false, maxRotation: 0
+                        }
+                    },
+                    y: {
+                        title: { display: true, text: yLabel, color: chartText, font: { size: 16, weight: 'bold' } },
+                        min: 0, beginAtZero: true,
+                        grid: { color: chartGrid }, ticks: { color: chartText, font: { size: 14 } }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    title: { display: false },
+                    htmlLegend: { containerID: legendContainerId },
+                    datalabels: { display: false }
+                }
+            },
+            plugins: [ChartDataLabels, htmlLegendPlugin]
+        });
+    }
+
+    var sinrChart = createLineChart('sinr-chart', 'Throughput', 'Mbps', [
+        { label: 'UE 1', data: [], borderColor: ueColors[0], borderWidth: 3, fill: false, pointRadius: 5, pointStyle: 'circle' },
+        { label: 'UE 2', data: [], borderColor: ueColors[1], borderWidth: 3, fill: false, pointRadius: 5, pointStyle: 'rect' },
+        { label: 'UE 3', data: [], borderColor: ueColors[2], borderWidth: 3, fill: false, pointRadius: 5, pointStyle: 'triangle' },
+        { label: 'UE 4', data: [], borderColor: ueColors[3], borderWidth: 3, fill: false, pointRadius: 5, pointStyle: 'crossRot' }
+    ], 'sinr-legend');
+    sinrChart.options.scales.x.ticks.display = false;
+    sinrChart.options.scales.x.title.display = false;
+    sinrChart.options.scales.x.grid.display = true;
+    sinrChart.options.scales.x.grid.drawTicks = false;
+    sinrChart.options.layout = { padding: { bottom: 10 } };
+    sinrChart.update();
+    var energyChart = createLineChart('energy-chart', 'Power Consumption', 'W', [
+        { label: 'O-RU 1', data: [], borderColor: cellColors[2], borderWidth: 3, fill: false, pointRadius: 0, pointStyle: 'triangle' },
+        { label: 'O-RU 2', data: [], borderColor: cellColors[3], borderWidth: 3, fill: false, pointRadius: 0, pointStyle: 'triangle' },
+        { label: 'O-RU 3', data: [], borderColor: cellColors[4], borderWidth: 3, fill: false, pointRadius: 0, pointStyle: 'triangle' }
+    ], 'energy-legend');
+    energyChart.options.scales.y.max = 100;
+    energyChart.update();
+    // Manual-mode history plus phase-finalized auto-cycle history.
+    var sinrHistory = {
+        1: Array(MAX_HISTORY).fill(null), 2: Array(MAX_HISTORY).fill(null),
+        3: Array(MAX_HISTORY).fill(null), 4: Array(MAX_HISTORY).fill(null)
+    };
+    var energyHistory = {
+        2: Array(MAX_HISTORY).fill(null), 3: Array(MAX_HISTORY).fill(null),
+        4: Array(MAX_HISTORY).fill(null)
+    };
+    /* Round membership decides when a phase is final. Sample placement uses
+       the actual ns-3/PDCP timestamps rather than normalized phase slots. */
+    var AUTO_PHASE_LAYOUT = [
+        { key: 'ts1', firstRound: 1,  lastRound: 5 },
+        { key: 'qos', firstRound: 6,  lastRound: 10 },
+        { key: 'nes', firstRound: 11, lastRound: 15 },
+        { key: 'ts2', firstRound: 16, lastRound: null }
+    ];
+    var AUTO_FINAL_PDCP_TIME = 7.0;
+    var autoPhaseBuffers = [[], [], [], []];
+    var committedSinr = {
+        1: Array(MAX_HISTORY).fill(null),
+        2: Array(MAX_HISTORY).fill(null),
+        3: Array(MAX_HISTORY).fill(null),
+        4: Array(MAX_HISTORY).fill(null)
+    };
+    var committedEnergy = {
+        2: Array(MAX_HISTORY).fill(null),
+        3: Array(MAX_HISTORY).fill(null),
+        4: Array(MAX_HISTORY).fill(null)
+    };
+    var committedPhases = [false, false, false, false];
+    var autoPhaseEndTimes = [null, null, null, null];
+    var latestPowerIntervals = {};
+    var latestPdcpSeries = {};
+    var activePhaseIndex = null;
+    var phaseStartSampleTime = null;
+    var _prevRound = -1;
+    var _cycleFrozen = false;
+    var _recoveryActiveSamples = 0;
+    var _recoveryComplete = false;
+
+    if (window.location.search.indexOf('capture') !== -1) {
+        document.documentElement.classList.add('capture');
+    }
+
+    function writeTimedPoint(histObj, id, sampleTime, value) {
+        var time = Number(sampleTime);
+        var numericValue = Number(value);
+        if (!Number.isFinite(time) || !Number.isFinite(numericValue) ||
+                time < 0 || time > SIMULATION_TIME_MAX) return;
+        if (!histObj[id] || histObj[id].length !== MAX_HISTORY)
+            histObj[id] = Array(MAX_HISTORY).fill(null);
+        var index = Math.max(0, Math.min(MAX_HISTORY - 1, Math.round(
+            time / SIMULATION_TIME_MAX * (MAX_HISTORY - 1))));
+        histObj[id][index] = numericValue;
+    }
+
+    function resetKpiHistory() {
+        sinrHistory = {
+            1: Array(MAX_HISTORY).fill(null),
+            2: Array(MAX_HISTORY).fill(null),
+            3: Array(MAX_HISTORY).fill(null),
+            4: Array(MAX_HISTORY).fill(null)
+        };
+        energyHistory = {
+            2: Array(MAX_HISTORY).fill(null),
+            3: Array(MAX_HISTORY).fill(null),
+            4: Array(MAX_HISTORY).fill(null)
+        };
+        autoPhaseBuffers = [[], [], [], []];
+        committedSinr = {
+            1: Array(MAX_HISTORY).fill(null),
+            2: Array(MAX_HISTORY).fill(null),
+            3: Array(MAX_HISTORY).fill(null),
+            4: Array(MAX_HISTORY).fill(null)
+        };
+        committedEnergy = {
+            2: Array(MAX_HISTORY).fill(null),
+            3: Array(MAX_HISTORY).fill(null),
+            4: Array(MAX_HISTORY).fill(null)
+        };
+        committedPhases = [false, false, false, false];
+        autoPhaseEndTimes = [null, null, null, null];
+        latestPowerIntervals = {};
+        latestPdcpSeries = {};
+        activePhaseIndex = null;
+        phaseStartSampleTime = null;
+        _prevRound = -1;
+        _cycleFrozen = false;
+        _recoveryActiveSamples = 0;
+        _recoveryComplete = false;
+        [1, 2, 3, 4].forEach(function(uid, index) {
+            sinrChart.data.datasets[index].data = Array(MAX_HISTORY).fill(null);
+        });
+        [2, 3, 4].forEach(function(cid, index) {
+            energyChart.data.datasets[index].data = Array(MAX_HISTORY).fill(null);
+        });
+        sinrChart.update();
+        energyChart.update();
+    }
+
+    var qxappData = null; /* Q-xApp allocation result */
+
+    function mappedValue(obj, key) {
+        if (!obj) return null;
+        if (key in obj) return obj[key];
+        var stringKey = String(key);
+        return (stringKey in obj) ? obj[stringKey] : null;
+    }
+
+    function measuredSleepCells(data) {
+        var sleepCells = [];
+        [2, 3, 4].forEach(function(cid) {
+            var state = mappedValue(data && data.es_state, cid);
+            if (state === true || Number(state) === 1) sleepCells.push(cid);
+        });
+        return sleepCells;
+    }
+
+    function allOrusMeasuredActive(data) {
+        return [2, 3, 4].every(function(cid) {
+            var state = mappedValue(data && data.es_state, cid);
+            var power = mappedValue(data && data.oru_power, cid);
+            return Number(state) === 0 && Number.isFinite(Number(power));
+        });
+    }
+
+    function phaseIndexForRound(round) {
+        for (var index = 0; index < AUTO_PHASE_LAYOUT.length; index++) {
+            var phase = AUTO_PHASE_LAYOUT[index];
+            if (round >= phase.firstRound &&
+                    (phase.lastRound === null || round <= phase.lastRound)) {
+                return index;
+            }
+        }
+        return -1;
+    }
+
+    function captureAutoSnapshot(data) {
+        var sampleTimes = [2, 3, 4].map(function(cid) {
+            return Number(mappedValue(data.oru_simulator_sample_time, cid));
+        }).filter(Number.isFinite);
+        var snapshot = {
+            sinr: { 1: null, 2: null, 3: null, 4: null },
+            energy: { 2: null, 3: null, 4: null },
+            state: { 2: null, 3: null, 4: null },
+            sampleTime: sampleTimes.length ? Math.max.apply(null, sampleTimes) : null,
+            pdcpSampleTime: Number(data.ue_pdcp_sample_time),
+            round: Number(qxappData && qxappData.round)
+        };
+        if (data.ues) {
+            data.ues.forEach(function(ue, index) {
+                var uid = ue.ue_id || (index + 1);
+                var pdcpThroughput =
+                    Number(mappedValue(data.ue_pdcp_throughput_mbps, uid));
+                snapshot.sinr[uid] = Number.isFinite(pdcpThroughput) ?
+                    pdcpThroughput :
+                    Number(ue.TP_Combined_PDCP_ENDC_kbps || 0) / 1000.0;
+            });
+        }
+        [2, 3, 4].forEach(function(cid) {
+            var power = Number(mappedValue(data.oru_power, cid));
+            var state = Number(mappedValue(data.es_state, cid));
+            snapshot.energy[cid] = Number.isFinite(power) ? power : null;
+            snapshot.state[cid] = Number.isFinite(state) ? state : null;
+        });
+        return snapshot;
+    }
+
+    function snapshotValuesEqual(left, right) {
+        return JSON.stringify([left.sinr, left.energy, left.state]) ===
+            JSON.stringify([right.sinr, right.energy, right.state]);
+    }
+
+    function appendAccuratePhaseSnapshot(phaseIndex, snapshot) {
+        if (phaseIndex < 0) return false;
+        var buffer = autoPhaseBuffers[phaseIndex];
+        var last = buffer.length ? buffer[buffer.length - 1] : null;
+        if (last && Number.isFinite(snapshot.sampleTime) &&
+                Number.isFinite(last.sampleTime)) {
+            if (snapshot.sampleTime < last.sampleTime) return false;
+            if (snapshot.sampleTime === last.sampleTime) {
+                /* Same ns-3 sample: keep only its latest, internally consistent
+                   view. It is still provisional and has never been plotted. */
+                buffer[buffer.length - 1] = snapshot;
+                return false;
+            }
+        } else if (last && snapshotValuesEqual(last, snapshot)) {
+            return false;
+        }
+        buffer.push(snapshot);
+        return true;
+    }
+
+    function cellSleptInNes(cid) {
+        return autoPhaseBuffers[2].some(function(snapshot) {
+            return Number(snapshot.state[cid]) === 1;
+        });
+    }
+
+    function phaseSnapshotsForMetric(phaseIndex, metric, id) {
+        var snapshots = autoPhaseBuffers[phaseIndex];
+        if (metric !== 'energy') return snapshots;
+        if (phaseIndex === 2 && cellSleptInNes(id)) {
+            snapshots = snapshots.filter(function(snapshot) {
+                return Number(snapshot.state[id]) === 1;
+            });
+        }
+        if (phaseIndex === 3 && cellSleptInNes(id)) {
+            snapshots = snapshots.filter(function(snapshot) {
+                return Number(snapshot.state[id]) === 0;
+            });
+        }
+        return snapshots;
+    }
+
+    function timedPhasePoints(phaseIndex, metric, id) {
+        var pointsByTime = {};
+        phaseSnapshotsForMetric(phaseIndex, metric, id).forEach(
+            function(snapshot) {
+                var x = metric === 'energy' ?
+                    Number(snapshot.sampleTime) :
+                    Number(snapshot.pdcpSampleTime);
+                var y = Number(snapshot[metric][id]);
+                if (Number.isFinite(x) && Number.isFinite(y) &&
+                        x >= 0 && x <= SIMULATION_TIME_MAX) {
+                    pointsByTime[x] = { x: x, y: y };
+                }
+            });
+        return Object.keys(pointsByTime).map(function(key) {
+            return pointsByTime[key];
+        }).sort(function(left, right) {
+            return left.x - right.x;
+        });
+    }
+
+    function writeTimedSeries(target, points) {
+        if (!points.length) return;
+        if (points.length === 1) {
+            var onlyIndex = Math.round(
+                points[0].x / SIMULATION_TIME_MAX * (MAX_HISTORY - 1));
+            if (target[onlyIndex] === null)
+                target[onlyIndex] = points[0].y;
+            return;
+        }
+        var firstIndex = Math.max(0, Math.ceil(
+            points[0].x / SIMULATION_TIME_MAX * (MAX_HISTORY - 1)));
+        var lastIndex = Math.min(MAX_HISTORY - 1, Math.floor(
+            points[points.length - 1].x / SIMULATION_TIME_MAX *
+            (MAX_HISTORY - 1)));
+        var right = 1;
+        for (var index = firstIndex; index <= lastIndex; index++) {
+            var x = SIMULATION_TIME_MAX * index / (MAX_HISTORY - 1);
+            while (right < points.length - 1 && points[right].x < x)
+                right += 1;
+            var left = Math.max(0, right - 1);
+            var x0 = points[left].x;
+            var x1 = points[right].x;
+            var fraction = x1 === x0 ? 0 : (x - x0) / (x1 - x0);
+            if (target[index] === null) {
+                target[index] = points[left].y +
+                    fraction * (points[right].y - points[left].y);
+            }
+        }
+    }
+
+    function backendTracePoints(series, id, endTime) {
+        var values = mappedValue(series, id);
+        if (!Array.isArray(values)) return [];
+        return values.map(function(point) {
+            return { x: Number(point.time), y: Number(point.value) };
+        }).filter(function(point) {
+            return Number.isFinite(point.x) && Number.isFinite(point.y) &&
+                point.x >= 0 && point.x <= endTime;
+        });
+    }
+
+    function writeTimedIntervals(target, intervals, endTime) {
+        if (!Array.isArray(intervals) || !intervals.length) return;
+        var lastIndex = Math.min(MAX_HISTORY - 1, Math.floor(
+            endTime / SIMULATION_TIME_MAX * (MAX_HISTORY - 1)));
+        var cursor = 0;
+        for (var index = 0; index <= lastIndex; index++) {
+            if (target[index] !== null) continue;
+            var x = SIMULATION_TIME_MAX * index / (MAX_HISTORY - 1);
+            while (cursor < intervals.length - 1 &&
+                    x >= Number(intervals[cursor].end)) cursor += 1;
+            var interval = intervals[cursor];
+            var start = Number(interval.start);
+            var end = Number(interval.end);
+            var value = Number(interval.value);
+            if (Number.isFinite(start) && Number.isFinite(end) &&
+                    Number.isFinite(value) && x >= start - 1e-6 &&
+                    x <= end + 1e-6) {
+                target[index] = value;
+            }
+        }
+    }
+
+    function historicalTracesComplete() {
+        var powerComplete = [2, 3, 4].every(function(cid) {
+            var intervals = mappedValue(latestPowerIntervals, cid);
+            if (!Array.isArray(intervals) || !intervals.length) return false;
+            return Number(intervals[intervals.length - 1].end) >=
+                SIMULATION_TIME_MAX - 1e-6;
+        });
+        var pdcpComplete = [1, 2, 3, 4].every(function(uid) {
+            var points = mappedValue(latestPdcpSeries, uid);
+            if (!Array.isArray(points) || !points.length) return false;
+            return Number(points[points.length - 1].time) >=
+                AUTO_FINAL_PDCP_TIME - 1e-6;
+        });
+        return powerComplete && pdcpComplete;
+    }
+
+    function commitAutoPhase(phaseIndex) {
+        if (committedPhases[phaseIndex]) return false;
+        var endTime = Number(autoPhaseEndTimes[phaseIndex]);
+        if (!Number.isFinite(endTime)) return false;
+        [1, 2, 3, 4].forEach(function(uid) {
+            writeTimedSeries(
+                committedSinr[uid],
+                backendTracePoints(latestPdcpSeries, uid, endTime));
+        });
+        [2, 3, 4].forEach(function(cid) {
+            writeTimedIntervals(
+                committedEnergy[cid],
+                mappedValue(latestPowerIntervals, cid), endTime);
+        });
+        committedPhases[phaseIndex] = true;
+        return true;
+    }
+
+    function renderCommittedAutoKpis() {
+        [1, 2, 3, 4].forEach(function(uid, index) {
+            sinrChart.data.datasets[index].data =
+                committedSinr[uid].slice();
+        });
+        [2, 3, 4].forEach(function(cid, index) {
+            energyChart.data.datasets[index].data =
+                committedEnergy[cid].slice();
+        });
+        sinrChart.update();
+        energyChart.update();
+    }
+
+    function commitThroughPhase(lastPhase) {
+        var changed = false;
+        for (var index = 0; index <= lastPhase; index++) {
+            changed = commitAutoPhase(index) || changed;
+        }
+        if (changed) renderCommittedAutoKpis();
+    }
+
+    function preSleepPowerReference(cid) {
+        var values = autoPhaseBuffers[0].concat(autoPhaseBuffers[1])
+            .map(function(snapshot) { return Number(snapshot.energy[cid]); })
+            .filter(Number.isFinite);
+        return values.length ? values[values.length - 1] : null;
+    }
+
+    function sleptOrusHaveRecoveredPower(data) {
+        if (!allOrusMeasuredActive(data)) return false;
+        return [2, 3, 4].filter(cellSleptInNes).every(function(cid) {
+            var reference = preSleepPowerReference(cid);
+            var recovered = Number(mappedValue(data.oru_power, cid));
+            return reference === null ||
+                (Number.isFinite(recovered) && recovered >= reference - 1.0);
+        });
+    }
+
+    function handleAutoSnapshot(data) {
+        var round = Number(qxappData && qxappData.round);
+        if (!Number.isInteger(round) || round < 1) return;
+        var phaseIndex = phaseIndexForRound(round);
+        var snapshot = captureAutoSnapshot(data);
+        latestPowerIntervals = data.oru_power_intervals || {};
+        latestPdcpSeries = data.ue_pdcp_throughput_series || {};
+        if (qxappData.cycle_finished === true &&
+                historicalTracesComplete()) {
+            autoPhaseEndTimes = [
+                SIMULATION_TIME_MAX, SIMULATION_TIME_MAX,
+                SIMULATION_TIME_MAX, SIMULATION_TIME_MAX
+            ];
+            commitThroughPhase(3);
+            _recoveryComplete = true;
+            _cycleFrozen = true;
+            return;
+        }
+        if (activePhaseIndex === null) {
+            activePhaseIndex = phaseIndex;
+            phaseStartSampleTime = snapshot.sampleTime;
+        } else if (phaseIndex !== activePhaseIndex) {
+            if (phaseIndex > activePhaseIndex) {
+                autoPhaseEndTimes[activePhaseIndex] = snapshot.sampleTime;
+                commitThroughPhase(phaseIndex - 1);
+            }
+            activePhaseIndex = phaseIndex;
+            phaseStartSampleTime = snapshot.sampleTime;
+        }
+
+        /* Do not attribute the transition poll to the new phase. Wait for the
+           next actual ns-3 sample, then retain every fresh sample off-chart. */
+        var isFreshForPhase = !Number.isFinite(phaseStartSampleTime) ||
+            !Number.isFinite(snapshot.sampleTime) ||
+            snapshot.sampleTime > phaseStartSampleTime;
+        var appended = isFreshForPhase ?
+            appendAccuratePhaseSnapshot(phaseIndex, snapshot) : false;
+
+        if (qxappData.cycle_finished === true &&
+                sleptOrusHaveRecoveredPower(data) && appended) {
+            _recoveryActiveSamples += 1;
+        } else if (!sleptOrusHaveRecoveredPower(data)) {
+            _recoveryActiveSamples = 0;
+        }
+        /* The final phase is not final merely because wake power recovered.
+           Keep collecting authoritative PDCP bins through the fixed 7 s
+           artifact, then commit once. This preserves the complete UE-return
+           trajectory and the post-wake O-RU power variation. */
+        var pdcpTraceComplete =
+            Number(data.ue_pdcp_sample_time) >= AUTO_FINAL_PDCP_TIME;
+        _recoveryComplete =
+            _recoveryActiveSamples >= 2 && pdcpTraceComplete;
+        if (_recoveryComplete) {
+            autoPhaseEndTimes[3] = SIMULATION_TIME_MAX;
+            commitThroughPhase(3);
+            _cycleFrozen = true;
+        }
+    }
+
+    function fetchData() {
+        /* Fetch both InfluxDB data and Q-xApp result in parallel */
+        Promise.all([
+            fetch('/refresh-data').then(function(r) { return r.json(); }),
+            fetch('/qxapp-result').then(function(r) { return r.json(); }).catch(function() { return null; })
+        ]).then(function(results) {
+            var data = results[0];
+            qxappData = results[1];
+            if (!data) return;
+            /* Cycle management */
+            if (qxappData && qxappData.round !== undefined) {
+                /* Reset history on cycle restart (round drops) */
+                if (_prevRound > 0 && qxappData.round < _prevRound) {
+                    resetKpiHistory();
+                }
+                _prevRound = qxappData.round;
+            }
+            updateGrid(data);
+            if (!_cycleFrozen) updateKPIs(data);
+        }).catch(function(e) { console.log('Fetch error:', e); });
+    }
+
+    function updateGrid(data) {
+        var ueData = [], ueBg = [], cellData = [], cellBg = [];
+
+        /* Build Q-xApp assignment map: ue_id -> cell_id */
+        var qxappAssign = {};
+        var oruToCellId = {'O-RU 1': 2, 'O-RU 2': 3, 'O-RU 3': 4};
+        /* Cell 5 no longer exists (no co-location) */
+        if (qxappData && qxappData.assignment) {
+            qxappData.assignment.forEach(function(a) {
+                if (a.oru === 'unassigned') {
+                    qxappAssign[a.ue + 1] = -1;
+                } else {
+                    var cellId = oruToCellId[a.oru] || 2;
+                    qxappAssign[a.ue + 1] = cellId;
+                }
+            });
+        }
+
+        if (data.ues) {
+            data.ues.forEach(function(ue, i) {
+                var ux = ue.x_position || ue.x || 0;
+                var uy = ue.y_position || ue.y || 0;
+                var uid = ue.ue_id || i+1;
+
+                /* UE 4 has no position: place near center */
+                if (ux == 0 && uy == 0) { ux = 250 + uid * 20; uy = 250 + uid * 15; }
+
+                /* Use Q-xApp assignment if available, otherwise ns-3 data */
+                var connCell = (uid in qxappAssign) ? qxappAssign[uid] : (ue.MMWave_Cell || 0);
+                if (connCell === 1) connCell = 2;
+
+                var isUnassigned = (connCell === -1);
+                ueData.push({ x: ux, y: uy, ue_id: uid, type: isUnassigned ? 'unassigned' : (ue.type || ''), MMWave_Cell: connCell });
+                ueBg.push(isUnassigned ? '#ccc' : (cellColors[connCell] || '#999'));
+            });
+        }
+        /* Always show O-RUs at fixed positions; use the measured ns-3 energy
+           state rather than the controller's requested sleep target. */
+        var sleepList = measuredSleepCells(data);
+        [2, 3, 4].forEach(function(cid) {
+            var fp = fixedCellPos[cid];
+            var isSleep = (sleepList.indexOf(cid) >= 0);
+            var bsLabel = 'O-RU ' + (cid - 1) + (isSleep ? ' (sleep)' : '');
+            cellData.push({ x: fp.x, y: fp.y, cell_id: cid, bs_label: bsLabel, type: 'mmwave' });
+            cellBg.push(isSleep ? '#bbb' : (cellColors[cid] || '#999'));
+        });
+        myChart.data.datasets[0].data = ueData;
+        myChart.data.datasets[0].backgroundColor = ueBg;
+        myChart.data.datasets[1].data = cellData;
+        myChart.data.datasets[1].backgroundColor = cellBg;
+        myChart.update();
+    }
+
+    function updateKPIs(data) {
+        var isAutoCycle = currentScenario === 'auto' &&
+            qxappData && Number(qxappData.round) >= 1;
+        if (isAutoCycle) {
+            handleAutoSnapshot(data);
+            return;
+        }
+
+        if (data.ues) {
+            data.ues.forEach(function(ue, i) {
+                var uid = ue.ue_id || (i + 1);
+                var pdcpThroughput =
+                    Number(mappedValue(data.ue_pdcp_throughput_mbps, uid));
+                var tput = Number.isFinite(pdcpThroughput) ?
+                    pdcpThroughput :
+                    (ue.TP_Combined_PDCP_ENDC_kbps || 0) / 1000.0;
+                writeTimedPoint(
+                    sinrHistory, uid, data.ue_pdcp_sample_time, tput);
+            });
+        }
+        /* Server-side power retains the ns-3 interval-energy shape while
+           calibrating its absolute active/sleep levels to the O-RU profile. */
+        [2, 3, 4].forEach(function(cid) {
+            writeTimedPoint(
+                energyHistory, cid,
+                mappedValue(data.oru_simulator_sample_time, cid),
+                mappedValue(data.oru_power, cid));
+        });
+
+        // Manual-mode throughput chart
+        [1,2,3,4].forEach(function(uid, idx) {
+            sinrChart.data.datasets[idx].data =
+                (sinrHistory[uid] || Array(MAX_HISTORY).fill(null)).slice();
+        });
+        // Manual-mode O-RU power chart
+        [2,3,4].forEach(function(cid, idx) {
+            energyChart.data.datasets[idx].data =
+                (energyHistory[cid] || Array(MAX_HISTORY).fill(null)).slice();
+        });
+        sinrChart.update();
+        energyChart.update();
+    }
+
+
+    async function sendForm(url) {
+        var form = document.getElementById('simulationForm');
+        var formData = new FormData(form);
+        var params = Object.assign({}, DEFAULT_SIMULATION_PARAMS);
+        formData.forEach(function(v, k) { params[k] = v; });
+        if (!params.scenario || params.scenario.indexOf('scenario-zero-with_parallel_loging') < 0) {
+            var sel = document.getElementById('scenario');
+            for (var si = 0; si < sel.options.length; si++) {
+                if (sel.options[si].value.indexOf('scenario-zero-with_parallel_loging') >= 0) {
+                    sel.selectedIndex = si; params.scenario = sel.options[si].value; break;
+                }
+            }
+            if (!params.scenario || params.scenario.indexOf('scenario-zero-with_parallel_loging') < 0)
+                params.scenario = 'scratch/scenario-zero-with_parallel_loging.cc';
+        }
+        params.flags = 'true';
+        document.getElementById('start_button').disabled = true;
+        document.getElementById('stop_button').disabled = false;
+        document.getElementById('status_label').textContent = 'starting...';
+        try {
+            var response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(params)
+            });
+            var result = await response.json();
+            document.getElementById('status_label').textContent = 'on';
+            if (result.simid) document.getElementById('simid_label').textContent = 'ID: ' + result.simid;
+        } catch (e) {
+            document.getElementById('status_label').textContent = 'error';
+            document.getElementById('start_button').disabled = false;
+        }
+    }
+
+    async function stopSim(url) {
+        try {
+            await fetch(url, { method: 'POST' });
+            document.getElementById('status_label').textContent = 'off';
+            document.getElementById('start_button').disabled = false;
+            document.getElementById('stop_button').disabled = true;
+        } catch (e) { console.log('Stop error:', e); }
+    }
+
+    async function resetSim(url) {
+        try {
+            await fetch(url, { method: 'POST' });
+            document.getElementById('status_label').textContent = 'off';
+            document.getElementById('start_button').disabled = false;
+            document.getElementById('stop_button').disabled = true;
+            resetKpiHistory();
+        } catch (e) { console.log('Reset error:', e); }
+    }
+
+    function setFlags() {}
+
+    async function fetchScenarios() {
+        try {
+            var response = await fetch('/scenarios');
+            var scenarios = await response.json();
+            var select = document.getElementById('scenario');
+            var values = Array.isArray(scenarios) ? scenarios : Object.values(scenarios);
+            values.forEach(function(s) {
+                var opt = document.createElement('option');
+                opt.value = s; opt.textContent = s.replace('scratch/', '').replace('.cc', '');
+                if (s.indexOf('scenario-zero-with_parallel_loging') >= 0) opt.selected = true;
+                select.appendChild(opt);
+            });
+        } catch (e) { console.log('Scenario fetch error:', e); }
+    }
+
+    fetchScenarios();
+    /* Load current use case mode */
+    fetch("/current_usecase").then(function(r) { return r.json(); }).then(function(d) {
+        var headerSelect = document.getElementById("scenario-mode-header");
+        if (headerSelect) headerSelect.value = d.mode;
+        var barSelect = document.getElementById("scenario-mode-bar");
+        if (barSelect) barSelect.value = d.mode;
+        var formSelect = document.getElementById("scenario-mode");
+        if (formSelect) formSelect.value = d.mode;
+        currentScenario = d.mode;
+        switchScenario(d.mode);
+    });
+    setInterval(fetchData, 3000);
+</script>
+</body>
+</html>

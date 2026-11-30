@@ -1,0 +1,137 @@
+{
+  "manifest_version": 1,
+  "manifest_type": "xapp",
+  "generated": "2026-08-13",
+  "description": "Current unified Q-xApp controller and every Python/header dependency required by its supported solver paths. The file list is explicit and SHA-256 values use LF-normalized content.",
+  "sha_normalization": "lf",
+  "upstream_manifest": "upstream_manifest.json",
+  "upstream_repository": "flexric",
+  "destination_root": "examples/xApp/c/ctrl",
+  "install_tool": "install_overlay.py",
+  "build_targets": [
+    "xapp_qxapp_unified"
+  ],
+  "runtime_environment": {
+    "python_venv": "created by setup_solver_venv.sh (path overridable)",
+    "env_overrides": [
+      "QXAPP_PY (solver Python)",
+      "QXAPP_TS_SCRIPT / QXAPP_42_SCRIPT / QXAPP_QOS_SCRIPT (solver paths)",
+      "QXAPP_DATA_DIR (ns-3 metrics/config/result directory)",
+      "QXAPP_TS_TIMEOUT_S and QXAPP_TS_ALLOW_TIGHT_DEADLINE (TS deadline policy)"
+    ]
+  },
+  "files": [
+    {
+      "source": "flexric/xApp/CMakeLists.txt",
+      "destination": "CMakeLists.txt",
+      "purpose": "Pinned FlexRIC ctrl CMakeLists with the unified Q-xApp build target",
+      "source_sha256": "40abd087e9e42427b3653a4d6b5890587c111cdb15393b58de1611a3eb294ee0",
+      "upstream_preimage_sha256": "70df5bee36d767b1c6df9b85ce53da51f08cbdd7c10f3f4ba70e220c27638b4d",
+      "post_install_sha256": "40abd087e9e42427b3653a4d6b5890587c111cdb15393b58de1611a3eb294ee0"
+    },
+    {
+      "source": "flexric/xApp/qxapp_common.h",
+      "destination": "qxapp_common.h",
+      "purpose": "Shared E2 control, CSV ingestion, result JSON, and data-directory helpers",
+      "source_sha256": "0b87636a90d118e9a4a02db8fd81adc695c06f29cfac964cec1efc262e5cf2df",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "0b87636a90d118e9a4a02db8fd81adc695c06f29cfac964cec1efc262e5cf2df"
+    },
+    {
+      "source": "flexric/xApp/qxapp_ts_classify.h",
+      "destination": "qxapp_ts_classify.h",
+      "purpose": "TS solver result validation and fail-closed fallback classification",
+      "source_sha256": "8c277b286bf5a29e8b2392c779cc30fd33cf6790d573f4b0c4c6c4c9402c8000",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "8c277b286bf5a29e8b2392c779cc30fd33cf6790d573f4b0c4c6c4c9402c8000"
+    },
+    {
+      "source": "flexric/xApp/qxapp_unified.c",
+      "destination": "qxapp_unified.c",
+      "purpose": "Unified Traffic Steering, Network Energy Saving, and QoS-RA controller",
+      "source_sha256": "7a1db3144ee9a52f37002a68106a6a85a57929390d6e03a5df5efd7bdf662523",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "7a1db3144ee9a52f37002a68106a6a85a57929390d6e03a5df5efd7bdf662523"
+    },
+    {
+      "source": "flexric/xApp/qxapp_ts_template.py",
+      "destination": "qxapp_ts_template.py",
+      "purpose": "4 UE x 3 O-RU Traffic Steering template solver (20 qubits, AQ k=1, 132 outcomes, pool 16) and CLI",
+      "source_sha256": "2378b5277530f9d24e5f42c97aee30a4b15ccc820c4dde2832df0c5518579419",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "2378b5277530f9d24e5f42c97aee30a4b15ccc820c4dde2832df0c5518579419"
+    },
+    {
+      "source": "flexric/xApp/qxapp_assignment_core.py",
+      "destination": "qxapp_assignment_core.py",
+      "purpose": "Shared circuit generator and finite-shot solver for TS, NES and QoS-RO",
+      "source_sha256": "c2660aded3cd9a9dabe5bcbc3fe617841a6b951e2be934df5c3f61f205556830",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "c2660aded3cd9a9dabe5bcbc3fe617841a6b951e2be934df5c3f61f205556830"
+    },
+    {
+      "source": "flexric/xApp/dqna_ts.py",
+      "destination": "dqna_ts.py",
+      "purpose": "Traffic Steering circuit building blocks used by the template solver",
+      "source_sha256": "dea5a74b004b69cda587a7dcbd055289efaaa387d4f6f71940e11d6de35eec5b",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "dea5a74b004b69cda587a7dcbd055289efaaa387d4f6f71940e11d6de35eec5b"
+    },
+    {
+      "source": "flexric/xApp/dqna_42.py",
+      "destination": "dqna_42.py",
+      "purpose": "4 UE x 2 active-O-RU Network Energy Saving solver",
+      "source_sha256": "d81145b77db8ff8c6b97e18b0c43f61879fb32749f7594f3e4853bd3ae95d596",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "d81145b77db8ff8c6b97e18b0c43f61879fb32749f7594f3e4853bd3ae95d596"
+    },
+    {
+      "source": "flexric/xApp/dqna_qos.py",
+      "destination": "dqna_qos.py",
+      "purpose": "2 UE x 4 DRB QoS resource-allocation solver",
+      "source_sha256": "dfc9c0a22c2ac79fd34d9c9459bcd7c5721ff6c77012e61a9e18a8dad6297f0e",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "dfc9c0a22c2ac79fd34d9c9459bcd7c5721ff6c77012e61a9e18a8dad6297f0e"
+    },
+    {
+      "source": "flexric/xApp/dqna_modes.py",
+      "destination": "dqna_modes.py",
+      "purpose": "Formal weighted-AA, gated, and threshold solver-mode implementations",
+      "source_sha256": "f7a8bb330ae46dd19fbfe6f3092c4e6637fa024a6915680d6898639be073c1e8",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "f7a8bb330ae46dd19fbfe6f3092c4e6637fa024a6915680d6898639be073c1e8"
+    },
+    {
+      "source": "flexric/xApp/dqna_constraints.py",
+      "destination": "dqna_constraints.py",
+      "purpose": "Reversible unit-count and weighted-PRB/Knapsack constraint layer",
+      "source_sha256": "f580a934c33c671903f93a15edcce2418ab021eefbfebadc5a81d368ffeedd3d",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "f580a934c33c671903f93a15edcce2418ab021eefbfebadc5a81d368ffeedd3d"
+    },
+    {
+      "source": "flexric/xApp/dqna_capabilities.py",
+      "destination": "dqna_capabilities.py",
+      "purpose": "Machine-readable solver capability vocabulary and validation",
+      "source_sha256": "20f670541fcf98f8824cf61d436613e716f7b03f0c2de3bd4da3c8f7e7094c36",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "20f670541fcf98f8824cf61d436613e716f7b03f0c2de3bd4da3c8f7e7094c36"
+    },
+    {
+      "source": "flexric/xApp/dqna_threshold.py",
+      "destination": "dqna_threshold.py",
+      "purpose": "Boolean utility-threshold oracle used by the supported threshold mode",
+      "source_sha256": "8e34f73042eed55c05c4dd8143221262a53465432ba5e3c77cedb4ffc88f08f3",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "8e34f73042eed55c05c4dd8143221262a53465432ba5e3c77cedb4ffc88f08f3"
+    },
+    {
+      "source": "flexric/xApp/dqna_threshold_aa.py",
+      "destination": "dqna_threshold_aa.py",
+      "purpose": "Threshold amplitude-amplification execution path",
+      "source_sha256": "ad274b2d20106c37719c27c34340b1d58237b3dc18e2b1a2c0be5cb25dc9b24e",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "ad274b2d20106c37719c27c34340b1d58237b3dc18e2b1a2c0be5cb25dc9b24e"
+    }
+  ]
+}

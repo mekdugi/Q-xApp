@@ -1,0 +1,86 @@
+{
+ "schema_version": "v5-holdout-report-2",
+ "suite": "holdout",
+ "suite_id": "holdout_seed20260702_n1060",
+ "config_hash": "172231818f6fe087409d1f8908e10657ae72636c332e7befeed80bc606c6fc26",
+ "config": {
+  "schema_version": "v5-holdout-report-2",
+  "frozen": {
+   "aa_mode": "adaptive",
+   "qual_lambda": 3.0,
+   "max_aa_iter": 8,
+   "candidate_count": 20,
+   "max_circuit_runs": 500,
+   "max_oracle_calls": 4000,
+   "max_per_cell": 2
+  },
+  "dqna_ts_sha256": "f494a86ea5965841bfd59c221d62e44feb1dc8571c36413164006f5980a98cbf",
+  "runner_sha256": "5fa1a5961313162fcd876557e1034cb7b60437c0319e9b5630b90cdfbeecc8a8",
+  "generator_sha256": "ad0065bae5197379d2b6533d0cf28151f90599759ea0ec93df6c3ad8bc86626c",
+  "suite": "holdout",
+  "suite_id": "holdout_seed20260702_n1060",
+  "suite_seed_or_manifest_sha": "generator_seed:20260702",
+  "suite_content_sha256": "56783c8cc2014f945791f017787a34a801839b2636fb6da05d770e34b9ae35bd",
+  "environment": {
+   "python": "3.12.14",
+   "qiskit": "1.2.4",
+   "numpy": "1.26.4"
+  },
+  "sampling_master_seed": 20260720,
+  "seed_derivation": "case_seed = int.from_bytes(sha256('<master>|<suite_id>|<case_key>'.encode()).digest()[:8], 'big') >> 1  (63-bit nonnegative)",
+  "with_legacy_diagnostic": false
+ },
+ "suite_total_cases": 1060,
+ "selected_cases": 1,
+ "evaluated_cases": 1,
+ "save_every": 1,
+ "limit": 1,
+ "benchmark_complete": true,
+ "final_complete": false,
+ "elapsed_s": 18.8,
+ "results": [
+  {
+   "key": "uniform_0",
+   "cat": "uniform",
+   "sampling_seed": 4923924281736527703,
+   "no_candidate": 0,
+   "feasible_return": 1,
+   "runs": 165,
+   "oracle": 93,
+   "accept_rate": 0.23030303030303031,
+   "distinct": 20,
+   "optimum": 53.93021505697773,
+   "score": 53.93021505697773,
+   "hit": 1,
+   "score_ratio": 1.0,
+   "wall_s": 18.77
+  }
+ ],
+ "preview_aggregate": {
+  "uniform": {
+   "n": 1,
+   "no_candidate_rate": 0.0,
+   "no_candidate_wilson95": [
+    0.0,
+    0.7934567085261071
+   ],
+   "feasible_return_rate": 1.0,
+   "feasible_wilson95": [
+    0.20654329147389294,
+    1.0
+   ],
+   "optimum_hit_rate": 1.0,
+   "hit_wilson95": [
+    0.20654329147389294,
+    1.0
+   ],
+   "mean_score_ratio": 1.0,
+   "min_score_ratio": 1.0,
+   "mean_runs": 165.0,
+   "p95_runs": 165.0,
+   "mean_oracle": 93.0,
+   "p95_oracle": 93.0,
+   "mean_accept_rate": 0.23030303030303031
+  }
+ }
+}

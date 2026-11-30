@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-10-30T19:54:17+0900",
+  "environment": {
+    "python": "3.8.10",
+    "python_executable": "C:\\Program Files\\Python38\\python.exe",
+    "os": "Windows 10 (10.0.19045)",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11700KF @ 3.60GHz",
+    "cpu_count": 16,
+    "packages": {
+      "numpy": "1.23.5",
+      "scipy": "1.10.1",
+      "qiskit": "1.2.4",
+      "qiskit_ibm_runtime": "0.34.0",
+      "matplotlib": "3.7.1"
+    }
+  },
+  "sources": {
+    "frozen_workload": "paper\\manuscript\\Fig_5\\simulations\\workload\\scenario\\fig5_scenario.py",
+    "frozen_workload_sha256": "4e3ad746829edfa7f6d1b739a76e50c5e4e21de88e07ddd2e989fc7508e891a2",
+    "final_runner": "paper\\manuscript\\Fig_5\\simulations\\workload\\runner\\run_fig5.py",
+    "final_runner_sha256": "d6454d6e03c0c986d8d19a6c076cba378354f6978558a686dae9564a82808ab8",
+    "this_script_sha256": "288d79543b6b0791806edf891c6ca431f4642d7190b78981f64d9bfc645099f7"
+  },
+  "fixed_settings": {
+    "PORTFOLIO_SIZE": 16,
+    "AMPLIFICATION_ROUNDS": 22,
+    "SHOTS": 1024,
+    "seeds": [
+      0,
+      99
+    ],
+    "RU_CAPACITIES": [
+      7,
+      7,
+      6
+    ],
+    "coordination": "run_fig5.gap_coordination (feasibility_completion=True for utility; False for measured-only success rate)",
+    "pool_ranking": "utility_desc_count_desc_canonical_index_asc (final runner)"
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261030,
+    "type": "percentile; paired on seed for differences"
+  },
+  "t3_topk_summary": [
+    {
+      "top_k": 1,
+      "seeds": 100,
+      "normalized_utility_mean": 87.2347138094961,
+      "normalized_utility_median": 86.9847549391577,
+      "normalized_utility_ci95": [
+        86.53487181192546,
+        87.89410155469687
+      ],
+      "normalized_utility_L1_mean": 71.08502246656587,
+      "conflict_resolution_success_rate_measured_only_percent": 0.0,
+      "conflict_resolution_success_rate_with_completion_percent": 100.0,
+      "strict_unresolved_boundary_ues_mean": 7.94,
+      "completion_switches_mean": 7.94,
+      "seeds_using_completion": 100,
+      "domains_with_fewer_than_k_candidates_total": 0,
+      "previous_frozen_workload_hybrid_coordination_percent": 88.158
+    },
+    {
+      "top_k": 2,
+      "seeds": 100,
+      "normalized_utility_mean": 89.04342310790885,
+      "normalized_utility_median": 89.52049926980447,
+      "normalized_utility_ci95": [
+        88.42047206795647,
+        89.68965843630866
+      ],
+      "normalized_utility_L1_mean": 71.08502246656587,
+      "conflict_resolution_success_rate_measured_only_percent": 0.0,
+      "conflict_resolution_success_rate_with_completion_percent": 100.0,
+      "strict_unresolved_boundary_ues_mean": 7.47,
+      "completion_switches_mean": 6.41,
+      "seeds_using_completion": 100,
+      "domains_with_fewer_than_k_candidates_total": 0,
+      "previous_frozen_workload_hybrid_coordination_percent": 91.451
+    },
+    {
+      "top_k": 4,
+      "seeds": 100,
+      "normalized_utility_mean": 91.0889166934625,
+      "normalized_utility_median": 91.25998975302556,
+      "normalized_utility_ci95": [
+        90.36958576120304,
+        91.77708968891042
+      ],
+      "normalized_utility_L1_mean": 71.08502246656587,
+      "conflict_resolution_success_rate_measured_only_percent": 0.0,
+      "conflict_resolution_success_rate_with_completion_percent": 100.0,
+      "strict_unresolved_boundary_ues_mean": 6.89,
+      "completion_switches_mean": 4.72,
+      "seeds_using_completion": 100,
+      "domains_with_fewer_than_k_candidates_total": 0,
+      "previous_frozen_workload_hybrid_coordination_percent": 94.002
+    },
+    {
+      "top_k": 8,
+      "seeds": 100,
+      "normalized_utility_mean": 94.03324487305866,
+      "normalized_utility_median": 94.30260783296023,
+      "normalized_utility_ci95": [
+        93.33386455928459,
+        94.66765275760126
+      ],
+      "normalized_utility_L1_mean": 71.08502246656587,
+      "conflict_resolution_success_rate_measured_only_percent": 6.0,
+      "conflict_resolution_success_rate_with_completion_percent": 100.0,
+      "strict_unresolved_boundary_ues_mean": 5.06,
+      "completion_switches_mean": 2.71,
+      "seeds_using_completion": 94,
+      "domains_with_fewer_than_k_candidates_total": 0,
+      "previous_frozen_workload_hybrid_coordination_percent": 96.594
+    },
+    {
+      "top_k": 16,
+      "seeds": 100,
+      "normalized_utility_mean": 96.36513059862214,
+      "normalized_utility_median": 96.96267064670468,
+      "normalized_utility_ci95": [
+        95.72409944674217,
+        96.98377541373914
+      ],
+      "normalized_utility_L1_mean": 71.08502246656587,
+      "conflict_resolution_success_rate_measured_only_percent": 30.0,
+      "conflict_resolution_success_rate_with_completion_percent": 100.0,
+      "strict_unresolved_boundary_ues_mean": 2.89,
+      "completion_switches_mean": 1.3,
+      "seeds_using_completion": 70,
+      "domains_with_fewer_than_k_candidates_total": 5,
+      "previous_frozen_workload_hybrid_coordination_percent": 98.233
+    },
+    {
+      "top_k": 32,
+      "seeds": 100,
+      "normalized_utility_mean": 98.20208903442496,
+      "normalized_utility_median": 99.36053298303793,
+      "normalized_utility_ci95": [
+        97.75268476853218,
+        98.61832460753395
+      ],
+      "normalized_utility_L1_mean": 71.08502246656587,
+      "conflict_resolution_success_rate_measured_only_percent": 65.0,
+      "conflict_resolution_success_rate_with_completion_percent": 100.0,
+      "strict_unresolved_boundary_ues_mean": 1.33,
+      "completion_switches_mean": 0.48,
+      "seeds_using_completion": 35,
+      "domains_with_fewer_than_k_candidates_total": 122,
+      "previous_frozen_workload_hybrid_coordination_percent": null
+    }
+  ],
+  "t4_pool_summary": [
+    {
+      "generator": "quantum_model",
+      "seeds": 100,
+      "normalized_utility_mean": 96.36513059862214,
+      "normalized_utility_median": 96.96267064670468,
+      "normalized_utility_ci95": [
+        95.72409944674217,
+        96.98377541373914
+      ],
+      "normalized_utility_L1_mean": 71.08502246656587,
+      "conflict_resolution_success_rate_measured_only_percent": 30.0,
+      "completion_switches_mean": 1.3,
+      "seeds_using_completion": 70,
+      "mean_pool_size": 15.991,
+      "domains_with_fewer_than_16": 5,
+      "pool_top1_percent_of_local_optimum_mean": 100.0,
+      "generation_ms_per_domain_median": 0.21730000000086402,
+      "generation_ms_per_domain_p95": 0.41950499999984237,
+      "paired_vs_quantum_model": {
+        "n": 100,
+        "mean_diff": 0.0,
+        "median_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 100
+      }
+    },
+    {
+      "generator": "kbest_exact",
+      "seeds": 100,
+      "normalized_utility_mean": 96.36043074074833,
+      "normalized_utility_median": 96.96267064670468,
+      "normalized_utility_ci95": [
+        95.72462909573545,
+        96.97918157165168
+      ],
+      "normalized_utility_L1_mean": 71.08502246656587,
+      "conflict_resolution_success_rate_measured_only_percent": 30.0,
+      "completion_switches_mean": 1.3,
+      "seeds_using_completion": 70,
+      "mean_pool_size": 16.0,
+      "domains_with_fewer_than_16": 0,
+      "pool_top1_percent_of_local_optimum_mean": 100.0,
+      "generation_ms_per_domain_median": 19.667549999999423,
+      "generation_ms_per_domain_p95": 30.02777000000076,
+      "paired_vs_quantum_model": {
+        "n": 100,
+        "mean_diff": -0.00469985787384033,
+        "median_diff": 0.0,
+        "ci95": [
+          -0.016524373811447505,
+          0.004058236858319475
+        ],
+        "wins": 1,
+        "losses": 2,
+        "ties": 97
+      },
+      "feasible_enumeration_size": {
+        "min": 176,
+        "median": 806.5,
+        "max": 2717
+      }
+    },
+    {
+      "generator": "gbls_neighborhood",
+      "seeds": 100,
+      "normalized_utility_mean": 94.94214567792724,
+      "normalized_utility_median": 95.275973337708,
+      "normalized_utility_ci95": [
+        94.34415506370323,
+        95.50801085094807
+      ],
+      "normalized_utility_L1_mean": 70.37097968621963,
+      "conflict_resolution_success_rate_measured_only_percent": 39.0,
+      "completion_switches_mean": 0.97,
+      "seeds_using_completion": 61,
+      "mean_pool_size": 16.0,
+      "domains_with_fewer_than_16": 0,
+      "pool_top1_percent_of_local_optimum_mean": 99.60715991715938,
+      "generation_ms_per_domain_median": 1.9899999999992701,
+      "generation_ms_per_domain_p95": 3.008254999997994,
+      "paired_vs_quantum_model": {
+        "n": 100,
+        "mean_diff": -1.4229849206949103,
+        "median_diff": -1.2552437037209785,
+        "ci95": [
+          -2.084083821946761,
+          -0.7905396208206512
+        ],
+        "wins": 30,
+        "losses": 70,
+        "ties": 0
+      }
+    }
+  ],
+  "t4_generator_complexity": {
+    "quantum_model": "one amplified-sampling execution per domain; 1,024 shots; pool = utility-ranked distinct observed subsets (model, not circuit)",
+    "kbest_exact": "2^n subset trials with packing checks (frozen enumerate_feasible), then O(F log F) sort; F = feasible subsets returned",
+    "gbls_neighborhood": "v36: deterministic construction + 2 best-improvement Hamming-1/2 sweeps, O(n^2) packer calls; neighbourhood heap O(n^2 log k)"
+  },
+  "elapsed_seconds": 45.144052505493164
+}

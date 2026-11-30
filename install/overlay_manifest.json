@@ -1,0 +1,138 @@
+{
+  "manifest_version": 1,
+  "manifest_type": "overlay",
+  "generated": "2026-07-19",
+  "description": "All Git-tracked ns3/ overlay files with exact destinations in the pinned mmwave-LENA-oran submodule. Destinations were confirmed against the validated WSL installation. SHA-256 values are computed over LF-normalized content; upstream_preimage_sha256 is the pristine file content at the pinned (sub)module commit (null = file does not exist upstream, i.e. new). The last two entries were recovered from the validated WSL working tree during R3: they existed nowhere in version control before (scenario-zero.cc pins the GUI flags=false topology to 4 UEs; ric-control-message.h nullptr-initializes two E2SM RC pointers) and live in the nested contrib/oran-interface submodule and scratch/ respectively.",
+  "sha_normalization": "lf",
+  "upstream_manifest": "upstream_manifest.json",
+  "upstream_repository": "ns-o-ran",
+  "upstream_submodule": "mmwave-LENA-oran",
+  "destination_root": "mmwave-LENA-oran",
+  "install_tool": "install_overlay.py",
+  "additional_pins": [
+    {
+      "name": "contrib/oran-interface",
+      "path": "mmwave-LENA-oran/contrib/oran-interface",
+      "commit": "0eedb5ff8e3597e88356b0af005ad144344c6f38"
+    },
+    {
+      "name": "src/nr",
+      "path": "mmwave-LENA-oran/src/nr",
+      "commit": "09a044894e8aa1025cca2e2984ad2431bdcd6c40"
+    }
+  ],
+  "files": [
+    {
+      "source": "ns3/epc-x2.cc",
+      "destination": "src/lte/model/epc-x2.cc",
+      "purpose": "X2 handover-path changes used by the RC-triggered TS handover",
+      "source_sha256": "a0c6402923a0021d51f429df13cbaf1fb1c952b72d08d14f3c481f1c3c877784",
+      "upstream_preimage_sha256": "bf730ecadc343b54b2af37a9df62e868d88d59a8812a170e3945e5e8bfbb052e",
+      "post_install_sha256": "a0c6402923a0021d51f429df13cbaf1fb1c952b72d08d14f3c481f1c3c877784"
+    },
+    {
+      "source": "ns3/lte-enb-net-device.cc",
+      "destination": "src/lte/model/lte-enb-net-device.cc",
+      "purpose": "LTE anchor eNB device: handover/energy/DRB control hooks",
+      "source_sha256": "95782f07f71e1ba07dec95b699f9de8bacdc8d0fc1203f19ddaf09d0ed12cb0a",
+      "upstream_preimage_sha256": "fbb1b5b7bcebc80c26e5830817c0024668cf184ae0d60322750b5cc3b11a2612",
+      "post_install_sha256": "95782f07f71e1ba07dec95b699f9de8bacdc8d0fc1203f19ddaf09d0ed12cb0a"
+    },
+    {
+      "source": "ns3/lte-enb-net-device.h",
+      "destination": "src/lte/model/lte-enb-net-device.h",
+      "purpose": "Header for the LTE anchor eNB handover hooks",
+      "source_sha256": "61b912782590100c85c8b6bbc8c3dc6145fbfb7f98642901d4881b68f208ee65",
+      "upstream_preimage_sha256": "768eacef7562d9d608ba62849e6c0432793812310139e49b1458ea0778841fbe",
+      "post_install_sha256": "61b912782590100c85c8b6bbc8c3dc6145fbfb7f98642901d4881b68f208ee65"
+    },
+    {
+      "source": "ns3/lte-enb-rrc.cc",
+      "destination": "src/lte/model/lte-enb-rrc.cc",
+      "purpose": "RRC handover handling and scheduler-weight propagation",
+      "source_sha256": "0bce33ab11ad98ae14151478f9ba4433bf7ac855226a01b5aff748b0a1b71af2",
+      "upstream_preimage_sha256": "3d497fbba27689325ff665e56e6edda6865aeffdb9ee66b0acb8e1af65d4a3a5",
+      "post_install_sha256": "0bce33ab11ad98ae14151478f9ba4433bf7ac855226a01b5aff748b0a1b71af2"
+    },
+    {
+      "source": "ns3/mc-enb-pdcp.cc",
+      "destination": "src/lte/model/mc-enb-pdcp.cc",
+      "purpose": "One-line dual-connectivity PDCP fix",
+      "source_sha256": "13ba511434aed6a57e8a5cf2d12599aeced57d1d77acf7c96df98c9210529de0",
+      "upstream_preimage_sha256": "45d1ca741c31ed6dca8511a0269276d82486626c6d24760e232dfa7095ca12e6",
+      "post_install_sha256": "13ba511434aed6a57e8a5cf2d12599aeced57d1d77acf7c96df98c9210529de0"
+    },
+    {
+      "source": "ns3/mmwave-enb-mac.cc",
+      "destination": "src/mmwave/model/mmwave-enb-mac.cc",
+      "purpose": "mmWave MAC scheduler/handover hooks",
+      "source_sha256": "b1d146acec1485086fc743f3c180e2d5e5f5bc0c85befb9e72cbeb945bd23ef6",
+      "upstream_preimage_sha256": "12bcdd922349775cef3a5583e128a81238ee235ec787b0c50e3652b239c0789f",
+      "post_install_sha256": "b1d146acec1485086fc743f3c180e2d5e5f5bc0c85befb9e72cbeb945bd23ef6"
+    },
+    {
+      "source": "ns3/mmwave-enb-net-device.cc",
+      "destination": "src/mmwave/model/mmwave-enb-net-device.cc",
+      "purpose": "mmWave O-RU device: DRB scheduler-weight control and CSV metric export",
+      "source_sha256": "4b99bf387eb39b3088cb145f36ffc67b5bea9ebd4156bc2f16fbf562bb1e582c",
+      "upstream_preimage_sha256": "51831ccae7e41649a933d6c83e6693f2eacd55b13078f0a41e673cd59045f111",
+      "post_install_sha256": "4b99bf387eb39b3088cb145f36ffc67b5bea9ebd4156bc2f16fbf562bb1e582c"
+    },
+    {
+      "source": "ns3/mmwave-flex-tti-pf-mac-scheduler.cc",
+      "destination": "src/mmwave/model/mmwave-flex-tti-pf-mac-scheduler.cc",
+      "purpose": "PF MAC scheduler with per-UE/DRB weight control consumed by xApp RC (QoS-RA, TS scheduler-weight reset)",
+      "source_sha256": "0bd2740fef26ef61b7d2305002073101cfb3127edddf03085888c9dce3967deb",
+      "upstream_preimage_sha256": "d9c4c86ce4cb51d3530ae129db0aa209cd7adce52ad1af0690ca1754d4d06c37",
+      "post_install_sha256": "0bd2740fef26ef61b7d2305002073101cfb3127edddf03085888c9dce3967deb"
+    },
+    {
+      "source": "ns3/mmwave-flex-tti-pf-mac-scheduler.h",
+      "destination": "src/mmwave/model/mmwave-flex-tti-pf-mac-scheduler.h",
+      "purpose": "Header for the weighted PF MAC scheduler",
+      "source_sha256": "f36cb26aaad8c7444aa1a8f9a446182488f069875cba3d2e76eb128c44507ca4",
+      "upstream_preimage_sha256": "25788f1dfaa1b68348250d8c8fc59188370936db5b11857077eb162595528f20",
+      "post_install_sha256": "f36cb26aaad8c7444aa1a8f9a446182488f069875cba3d2e76eb128c44507ca4"
+    },
+    {
+      "source": "ns3/mmwave-helper.cc",
+      "destination": "src/mmwave/helper/mmwave-helper.cc",
+      "purpose": "mmWave helper wiring for the Q-xApp scenario",
+      "source_sha256": "89796ee7d4f2a6141ebff87be55271d49ca248ef6ec6a2e1d6db62e795481461",
+      "upstream_preimage_sha256": "42ef8cf1509e31651a15c40d16b2eda592a88ec096ed4f2145fade9fb5dc945e",
+      "post_install_sha256": "89796ee7d4f2a6141ebff87be55271d49ca248ef6ec6a2e1d6db62e795481461"
+    },
+    {
+      "source": "ns3/scenario-fig4-qxapp.cc",
+      "destination": "scratch/scenario-fig4-qxapp.cc",
+      "purpose": "Fig.4 Q-xApp scenario (4 UE x 3 mmWave O-RU + 1 LTE anchor); new file",
+      "source_sha256": "eb3b20a1df9b7c787894eb9e9fa8ae8bdac1255b97ac5287792fd5d6e51eab53",
+      "upstream_preimage_sha256": null,
+      "post_install_sha256": "eb3b20a1df9b7c787894eb9e9fa8ae8bdac1255b97ac5287792fd5d6e51eab53"
+    },
+    {
+      "source": "ns3/scenario/scenario-zero-with_parallel_loging.cc",
+      "destination": "scratch/scenario-zero-with_parallel_loging.cc",
+      "purpose": "Baseline scenario with parallel logging (modified upstream file)",
+      "source_sha256": "7affb41e38816ad961c6c3c7ee513130344679cfbc11fb37345d62d0e3499b66",
+      "upstream_preimage_sha256": "3060ef2809d7ad6a91f741b29b308df9a91b9cd1988321fa15dcd3176cef291e",
+      "post_install_sha256": "7affb41e38816ad961c6c3c7ee513130344679cfbc11fb37345d62d0e3499b66"
+    },
+    {
+      "source": "ns3/scenario/scenario-zero.cc",
+      "destination": "scratch/scenario-zero.cc",
+      "purpose": "GUI default scenario: pins the flags=false topology to 4 UEs (upstream default was 5), matching the fixed 4-UE xApp/GUI contract (R1/R2); recovered from the validated WSL tree in R3",
+      "source_sha256": "46498b31bd0ff7ffb0edecb8ebe52dc793eb0444112b57b9b75db8df6ff14ed4",
+      "upstream_preimage_sha256": "448f1d36bd91d94e7d985f21fc457c3587b0c212cc26bc001a9a6c7f20bc5f56",
+      "post_install_sha256": "46498b31bd0ff7ffb0edecb8ebe52dc793eb0444112b57b9b75db8df6ff14ed4"
+    },
+    {
+      "source": "ns3/oran-interface/ric-control-message.h",
+      "destination": "contrib/oran-interface/model/ric-control-message.h",
+      "purpose": "nullptr-initializes the two E2SM RC control header/message pointers (crash safety on the RC control path); lives in the nested contrib/oran-interface submodule (pinned in additional_pins); recovered from the validated WSL tree in R3",
+      "source_sha256": "58e3c3915bb1b4c505732c4336ec1419695454e8a3c4903c5ee1ead38bfa37cf",
+      "upstream_preimage_sha256": "24af1394227fbd6f3ec3ef8317f2f8126b09af06e291b2a339ebfb1ba99dda05",
+      "post_install_sha256": "58e3c3915bb1b4c505732c4336ec1419695454e8a3c4903c5ee1ead38bfa37cf"
+    }
+  ]
+}

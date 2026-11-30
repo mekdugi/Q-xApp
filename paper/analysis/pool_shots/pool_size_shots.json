@@ -1,0 +1,121 @@
+{
+ "instance": {
+  "ues": 4,
+  "orus": 3,
+  "capacity": 2,
+  "feasible_assignments": 54
+ },
+ "settings": {
+  "pools": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "levels": [
+   0.95,
+   0.985
+  ],
+  "copies": 6,
+  "trials": 100000,
+  "seed": 20261121,
+  "budget_outcomes": 132
+ },
+ "conditions": {
+  "fez_noise": {
+   "source": "circuit\\fez_noise_rows_v2\\AQ_rows.jsonl",
+   "shots": 960,
+   "label_yield": 0.21666666666666667,
+   "distinct_feasible_in_source": 53,
+   "pools": {
+    "4": {
+     "reached_share": 1.0,
+     "outcomes_at_95": 35.0,
+     "shots_at_95": 6,
+     "probability_at_shots_95": 0.9632,
+     "outcomes_at_98.5": 42.0,
+     "shots_at_98.5": 7,
+     "probability_at_shots_98.5": 0.9866,
+     "filled_within_132_outcomes": 1.0
+    },
+    "8": {
+     "reached_share": 1.0,
+     "outcomes_at_95": 61.0,
+     "shots_at_95": 11,
+     "probability_at_shots_95": 0.9744,
+     "outcomes_at_98.5": 71.0,
+     "shots_at_98.5": 12,
+     "probability_at_shots_98.5": 0.9883,
+     "filled_within_132_outcomes": 1.0
+    },
+    "16": {
+     "reached_share": 1.0,
+     "outcomes_at_95": 119.0,
+     "shots_at_95": 20,
+     "probability_at_shots_95": 0.9571,
+     "outcomes_at_98.5": 132.0,
+     "shots_at_98.5": 22,
+     "probability_at_shots_98.5": 0.9862,
+     "filled_within_132_outcomes": 0.98616
+    },
+    "32": {
+     "reached_share": 1.0,
+     "outcomes_at_95": 276.0,
+     "shots_at_95": 46,
+     "probability_at_shots_95": 0.95,
+     "outcomes_at_98.5": 297.0,
+     "shots_at_98.5": 50,
+     "probability_at_shots_98.5": 0.9876,
+     "filled_within_132_outcomes": 0.00196
+    }
+   }
+  },
+  "noise_free": {
+   "source": "circuit\\fez_noise_rows_v2\\AQ_ideal.json",
+   "shots": 20000,
+   "label_yield": 0.78925,
+   "pools": {
+    "4": {
+     "reached_share": 1.0,
+     "outcomes_at_95": 8.0,
+     "shots_at_95": 2,
+     "probability_at_shots_95": 0.9991,
+     "outcomes_at_98.5": 10.0,
+     "shots_at_98.5": 2,
+     "probability_at_shots_98.5": 0.9991,
+     "filled_within_132_outcomes": 1.0
+    },
+    "8": {
+     "reached_share": 1.0,
+     "outcomes_at_95": 17.0,
+     "shots_at_95": 3,
+     "probability_at_shots_95": 0.9824,
+     "outcomes_at_98.5": 19.0,
+     "shots_at_98.5": 4,
+     "probability_at_shots_98.5": 0.9996,
+     "filled_within_132_outcomes": 1.0
+    },
+    "16": {
+     "reached_share": 1.0,
+     "outcomes_at_95": 38.0,
+     "shots_at_95": 7,
+     "probability_at_shots_95": 0.9863,
+     "outcomes_at_98.5": 42.0,
+     "shots_at_98.5": 7,
+     "probability_at_shots_98.5": 0.9863,
+     "filled_within_132_outcomes": 1.0
+    },
+    "32": {
+     "reached_share": 1.0,
+     "outcomes_at_95": 107.0,
+     "shots_at_95": 18,
+     "probability_at_shots_95": 0.958,
+     "outcomes_at_98.5": 116.0,
+     "shots_at_98.5": 20,
+     "probability_at_shots_98.5": 0.9916,
+     "filled_within_132_outcomes": 0.99857
+    }
+   }
+  }
+ }
+}

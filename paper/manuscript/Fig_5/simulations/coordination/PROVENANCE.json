@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-18",
+  "figure": "paper/manuscript/Fig_5",
+  "experiment_archive": {
+    "path": "experiment/saved_results.zip"
+  },
+  "frozen_sources": [
+    {
+      "packaged": "experiment/source_code/workload.py",
+      "same_file_as": "paper/manuscript/Fig_5/simulations/workload/scenario/fig5_scenario.py"
+    },
+    {
+      "packaged": "baselines/runner.py",
+      "same_file_as": "paper/manuscript/Fig_5/simulations/workload/runner/run_fig5.py"
+    }
+  ],
+  "copy_note": "The packaged sources are byte-identical to the workload package files listed above.",
+  "recompute_note": "baselines/recompute.py invokes the frozen source functions and applies the original exact-pool ranking rule; its purpose is numeric reproduction, not timing measurement."
+}

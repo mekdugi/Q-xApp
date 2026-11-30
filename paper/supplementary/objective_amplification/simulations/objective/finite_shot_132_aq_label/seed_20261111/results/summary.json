@@ -1,0 +1,151 @@
+{
+  "kind": "one finite-sample run on a noise-free statevector sampler; not a hardware result",
+  "generated_at": "2026-11-19T16:51:30+0900",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v653-x86_64-with-glibc2.39",
+    "packages": {
+      "qiskit": "1.2.4",
+      "numpy": "2.5.3"
+    }
+  },
+  "sources": {
+    "circuit_builder": "../../circuit_timing/circuit_timing.py",
+    "circuit_builder_sha256": "711de28d622366d945cf7137160319fcaf8d30fb469f071b00c0733e9cd4034d",
+    "solver_sha256": "f494a86ea5965841bfd59c221d62e44feb1dc8571c36413164006f5980a98cbf",
+    "archived_csv_sha256": "958abe71a97ec307f2aa71530b28ef0825d71302ddf4c7f666b6522baba379ae",
+    "this_script_sha256": "3825dec42fee566aa1bc8abd81d42105273f03a06a7b4b801675f8d055ac0768",
+    "objective_vs_reference_qpy_fidelity": 0.999999999999879
+  },
+  "settings": {
+    "rate": [
+      [
+        17.01,
+        0.0,
+        1.19
+      ],
+      [
+        4.55,
+        0.0,
+        2.58
+      ],
+      [
+        0.0,
+        5.78,
+        1.8
+      ],
+      [
+        1.4,
+        0.0,
+        13.77
+      ]
+    ],
+    "cap": 2,
+    "lambda_objective": 3.0,
+    "aa_rounds": {
+      "constraint": 2,
+      "objective": 1
+    },
+    "samples_definition": "22 composite shots x 6 copies = 132 samples including rejected outcomes; no top-up",
+    "sampler": "qiskit.primitives.StatevectorSampler, one pub of 132 shots per circuit",
+    "seed": 20261111,
+    "rng_streams": "numpy.random.SeedSequence(20261111).spawn(2); child 0 -> constraint, child 1 -> objective; each wrapped in numpy.random.default_rng and passed as StatevectorSampler(seed=...)",
+    "filter": "label filter: assignment bits only, no '11' label and at most 2 UEs per O-RU; aux bits ignored",
+    "bit_order": "assignment printed q7..q0 = UE4, UE3, UE2, UE1; basis index bit i = assign qubit i",
+    "optimum": "index 144 = 10010000, rank 1 by archived sum utility",
+    "unmeasured": "sf and mcx_work"
+  },
+  "ideal_reference": {
+    "constraint": {
+      "aux_acceptance_probability": 0.9958847736624774,
+      "aux_conditional_optimum_pct": 1.8518518518518565,
+      "aux_conditional_max_abs_diff_vs_csv": 1.5785983631388945e-15,
+      "label_acceptance_probability": 0.9958847736624774,
+      "label_conditional_optimum_pct": 1.8518518518518565,
+      "label_sample_optimum_pct": 1.8442310623379259,
+      "label_conditional_max_abs_diff_vs_aux_conditional": 1.2208661594940522e-32
+    },
+    "objective": {
+      "aux_acceptance_probability": 0.39698756909700217,
+      "aux_conditional_optimum_pct": 24.329349033211127,
+      "aux_conditional_max_abs_diff_vs_csv": 4.987790779356627e-15,
+      "label_acceptance_probability": 0.7882508632726852,
+      "label_conditional_optimum_pct": 12.25301433899701,
+      "label_sample_optimum_pct": 9.658449130406984,
+      "label_conditional_max_abs_diff_vs_aux_conditional": 0.12076334694214115
+    }
+  },
+  "results": {
+    "constraint": {
+      "measured_qubits": 14,
+      "measured_bits_order": "outcome string = aux5..aux0 then assign7..assign0 (clbit 13 ... clbit 0)",
+      "total_samples": 132,
+      "label_kept": 132,
+      "rejected_invalid_label": 0,
+      "rejected_capacity": 0,
+      "kept_with_aux_nonzero": 0,
+      "aux_filter_accepted": 132,
+      "distinct_feasible": 49,
+      "duplicates": 83,
+      "reached_16_distinct": true,
+      "sample_where_16th_distinct_appeared": 22,
+      "optimum_count": 4,
+      "optimum_pct_of_total_samples": 3.0303030303030303,
+      "optimum_pct_of_kept": 3.0303030303030303,
+      "ideal_optimum_pct_of_kept": 1.8518518518518565,
+      "ideal_optimum_pct_of_total_samples": 1.8442310623379259,
+      "ideal_label_acceptance_probability": 0.9958847736624774,
+      "best_utility_observed": 41.11,
+      "best_utility_pct_of_optimum": 100.0,
+      "most_frequent_kept": {
+        "basis_index": 18,
+        "bitstring": "00010010",
+        "count": 7,
+        "utility_rank": 30
+      },
+      "rng_stream": {
+        "seed_sequence_entropy": 20261111,
+        "spawn_key": [
+          0
+        ],
+        "bit_generator": "PCG64 via numpy.random.default_rng(child)"
+      }
+    },
+    "objective": {
+      "measured_qubits": 15,
+      "measured_bits_order": "outcome string = aux6..aux0 then assign7..assign0 (clbit 14 ... clbit 0)",
+      "total_samples": 132,
+      "label_kept": 103,
+      "rejected_invalid_label": 0,
+      "rejected_capacity": 29,
+      "kept_with_aux_nonzero": 45,
+      "aux_filter_accepted": 58,
+      "distinct_feasible": 38,
+      "duplicates": 65,
+      "reached_16_distinct": true,
+      "sample_where_16th_distinct_appeared": 26,
+      "optimum_count": 15,
+      "optimum_pct_of_total_samples": 11.363636363636363,
+      "optimum_pct_of_kept": 14.563106796116505,
+      "ideal_optimum_pct_of_kept": 12.25301433899701,
+      "ideal_optimum_pct_of_total_samples": 9.658449130406984,
+      "ideal_label_acceptance_probability": 0.7882508632726852,
+      "best_utility_observed": 41.11,
+      "best_utility_pct_of_optimum": 100.0,
+      "most_frequent_kept": {
+        "basis_index": 144,
+        "bitstring": "10010000",
+        "count": 15,
+        "utility_rank": 1
+      },
+      "rng_stream": {
+        "seed_sequence_entropy": 20261111,
+        "spawn_key": [
+          1
+        ],
+        "bit_generator": "PCG64 via numpy.random.default_rng(child)"
+      }
+    }
+  },
+  "elapsed_seconds": 27.222707748413086
+}

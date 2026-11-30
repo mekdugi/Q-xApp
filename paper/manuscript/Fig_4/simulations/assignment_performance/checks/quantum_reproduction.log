@@ -1,0 +1,45 @@
+COMMAND: python run_benchmarks.py --workers 4
+TS: 1,060 byte-identical inputs verified; classical methods recomputed.
+Circuit cases 306/6867; elapsed 5.8 s
+Circuit cases 500/6867; elapsed 5.8 s
+Circuit cases 1000/6867; elapsed 6.6 s
+Circuit cases 1500/6867; elapsed 7.4 s
+Circuit cases 2000/6867; elapsed 8.4 s
+Circuit cases 2500/6867; elapsed 9.2 s
+Circuit cases 3000/6867; elapsed 10.0 s
+Circuit cases 3500/6867; elapsed 10.8 s
+Circuit cases 4000/6867; elapsed 11.6 s
+Circuit cases 4500/6867; elapsed 12.5 s
+Circuit cases 5000/6867; elapsed 13.4 s
+Circuit cases 5500/6867; elapsed 14.5 s
+Circuit cases 6000/6867; elapsed 15.7 s
+Circuit cases 6500/6867; elapsed 16.8 s
+Circuit cases 6867/6867; elapsed 17.3 s
+{"use_case": "TS", "method": "UE-order", "n_inputs": 1060, "mean_percent": 95.69289490655139, "min_percent": 7.171466859079674, "std_percent": 13.43215005456445, "optimum_hit_percent": 70.47169811320755, "mean_raw_utility": 63.756415884199164}
+{"use_case": "TS", "method": "Link-order", "n_inputs": 1060, "mean_percent": 99.13369586689706, "min_percent": 73.16929135719096, "std_percent": 3.038389152595013, "optimum_hit_percent": 82.0754716981132, "mean_raw_utility": 66.47680245548521}
+{"use_case": "TS", "method": "Hungarian", "n_inputs": 1060, "mean_percent": 100.0, "min_percent": 99.99999999999999, "std_percent": 5.055040257449949e-15, "optimum_hit_percent": 100.0, "mean_raw_utility": 67.29369727557686}
+{"use_case": "TS", "method": "Proposed", "n_inputs": 1060, "mean_percent": 99.95574195146858, "min_percent": 94.13870942587658, "std_percent": 0.2916046615500474, "optimum_hit_percent": 89.15094339622641, "mean_raw_utility": 67.27559408403448}
+{"use_case": "QoS", "method": "UE-order", "n_inputs": 6561, "mean_percent": 96.36038020811684, "min_percent": 0.0, "std_percent": 14.559421413411846, "optimum_hit_percent": 92.91266575217193, "mean_raw_utility": 15.506172839506172}
+{"use_case": "QoS", "method": "Link-order", "n_inputs": 6561, "mean_percent": 97.95007690069419, "min_percent": 50.0, "std_percent": 9.222628100278667, "optimum_hit_percent": 94.3758573388203, "mean_raw_utility": 15.674439871970737}
+{"use_case": "QoS", "method": "Hungarian", "n_inputs": 6561, "mean_percent": 100.0, "min_percent": 100.0, "std_percent": 0.0, "optimum_hit_percent": 100.0, "mean_raw_utility": 16.05761316872428}
+{"use_case": "QoS", "method": "Proposed", "n_inputs": 6561, "mean_percent": 100.0, "min_percent": 100.0, "std_percent": 0.0, "optimum_hit_percent": 100.0, "mean_raw_utility": 16.05761316872428}
+{"use_case": "NES", "method": "UE-order", "n_inputs": 306, "mean_percent": 93.49385869074634, "min_percent": 2.1335745147180085, "std_percent": 13.956322245575882, "optimum_hit_percent": 55.88235294117647, "mean_raw_utility": 49.96663202450645}
+{"use_case": "NES", "method": "Link-order", "n_inputs": 306, "mean_percent": 98.9718510492209, "min_percent": 82.17531322554335, "std_percent": 2.870990224557571, "optimum_hit_percent": 78.43137254901961, "mean_raw_utility": 52.29326630383144}
+{"use_case": "NES", "method": "Hungarian", "n_inputs": 306, "mean_percent": 100.0, "min_percent": 99.99999999999999, "std_percent": 4.744710711367919e-15, "optimum_hit_percent": 100.0, "mean_raw_utility": 52.77301209395176}
+{"use_case": "NES", "method": "Proposed", "n_inputs": 306, "mean_percent": 100.0, "min_percent": 99.99999999999999, "std_percent": 4.744710711367919e-15, "optimum_hit_percent": 100.0, "mean_raw_utility": 52.77301209395176}
+COMMAND: python update_four_methods.py
+TS  UE-order     95.692894907% (n=1060)
+TS  Local search 99.743957536% (n=1060)
+TS  Q-xApp       99.955741951% (n=1060)
+TS  Hungarian    100.000000000% (n=1060)
+QoS UE-order     96.360380208% (n=6561)
+QoS Local search 98.770697372% (n=6561)
+QoS Q-xApp       100.000000000% (n=6561)
+QoS Hungarian    100.000000000% (n=6561)
+NES UE-order     93.493858691% (n=306)
+NES Local search 100.000000000% (n=306)
+NES Q-xApp       100.000000000% (n=306)
+NES Hungarian    100.000000000% (n=306)
+Verified all 23,781 classical assignments and retained 7,927 Q-xApp records.
+COMMAND: python plot_fig4.py --variant both
+Saved both standalone and integrated Fig.4 variants.

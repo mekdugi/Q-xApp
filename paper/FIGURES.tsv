@@ -1,0 +1,10 @@
+figure	set	description	eps	pdf	code	simulations
+1	manuscript	Near-RT control over shared RAN infrastructure	manuscript/Fig_1/Fig_1.eps	manuscript/Fig_1/Fig_1.pdf	manuscript/Fig_1/code	
+2	manuscript	Q-xApp processing flow	manuscript/Fig_2/Fig_2.eps	manuscript/Fig_2/Fig_2.pdf	manuscript/Fig_2/code	
+3	manuscript	Quantum-classical coordination	manuscript/Fig_3/Fig_3.eps	manuscript/Fig_3/Fig_3.pdf	manuscript/Fig_3/code	
+4	manuscript	Control path and assignment performance	manuscript/Fig_4/Fig_4.eps	manuscript/Fig_4/Fig_4.pdf	manuscript/Fig_4/code	manuscript/Fig_4/simulations
+5	manuscript	Utility recovery across coordination rounds	manuscript/Fig_5/Fig_5.eps	manuscript/Fig_5/Fig_5.pdf	manuscript/Fig_5/code	manuscript/Fig_5/simulations
+objective_amplification	supplementary	Constraint marking alone vs. with objective amplification	supplementary/objective_amplification/objective_amplification.eps	supplementary/objective_amplification/objective_amplification.pdf	supplementary/objective_amplification/code	supplementary/objective_amplification/simulations
+runtime_classical	supplementary	Runtime of Q-xApp and classical assignment methods	supplementary/runtime_classical/runtime_classical.eps	supplementary/runtime_classical/runtime_classical.pdf	supplementary/runtime_classical/code	supplementary/runtime_classical/simulations
+runtime_use_cases	supplementary	Runtime across three use cases	supplementary/runtime_use_cases/runtime_use_cases.eps	supplementary/runtime_use_cases/runtime_use_cases.pdf	supplementary/runtime_use_cases/code	supplementary/runtime_use_cases/simulations
+coordination_qos_nes	supplementary	Coordination for QoS-based resource optimization and energy saving	supplementary/coordination_qos_nes/coordination_qos_nes.eps	supplementary/coordination_qos_nes/coordination_qos_nes.pdf	supplementary/coordination_qos_nes/code	supplementary/coordination_qos_nes/simulations

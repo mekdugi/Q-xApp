@@ -1,0 +1,49 @@
+services:
+
+  gui:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '127.0.0.1:8000:8000'
+    depends_on:
+      - influxdb
+    environment:
+      - INFLUXDB_DATABASE=influx
+      - INFLUXDB_HOST=influxdb
+      - INFLUXDB_PASSWORD=admin
+      - INFLUXDB_PORT=8086
+      - INFLUXDB_USERNAME=admin
+      - NS3_HOST=172.17.0.1
+    volumes:
+      - ${QXAPP_HOST_DATA:?Set QXAPP_HOST_DATA to the ns-3 run directory}:/host_data
+
+  influxdb:
+    restart: unless-stopped
+    image: influxdb:1.8-alpine
+    env_file: configuration.env
+    ports:
+      - '127.0.0.1:8086:8086'
+    volumes:
+      - ./:/imports
+      - influxdb_data:/var/lib/influxdb
+
+  grafana:
+    restart: unless-stopped
+    image: grafana/grafana:8.0.2
+    depends_on:
+      - influxdb
+    env_file: configuration.env
+    links:
+      - influxdb
+    ports:
+      - '127.0.0.1:3000:3000'
+    command: sh -c "echo \"1,2,3\" > provacsv.csv"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning/:/etc/grafana/provisioning/
+      - ./grafana/dashboards/:/var/lib/grafana/dashboards/
+volumes:
+  influxdb_data: {}
+  grafana_data: {}

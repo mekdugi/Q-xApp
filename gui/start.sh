@@ -1,0 +1,18 @@
+#!/bin/bash
+(
+  while [ ! -d /host_data ]; do sleep 2; done
+  cd /host_data
+
+  LOG=/tmp/pusher.log
+  while true; do
+    if [ -f "$LOG" ] && [ "$(stat -c %s "$LOG" 2>/dev/null || echo 0)" -gt 1048576 ]; then
+      mv -f "$LOG" "$LOG.1"
+    fi
+    echo "=== pusher start $(date -Is) ===" >> "$LOG"
+    PYTHONPATH= python3 /app/src/copy_sim_data_pusher.py >> "$LOG" 2>&1
+    echo "=== pusher exited rc=$? at $(date -Is), restart in 5s ===" >> "$LOG"
+    sleep 5
+  done
+) &
+
+exec uvicorn main:app --host 0.0.0.0 --port 8000

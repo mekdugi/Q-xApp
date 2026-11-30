@@ -1,0 +1,61 @@
+{
+  "source_repo": "Q-xApp development repository",
+  "source_commit": "53d76c981ec89f6a24865c22656e806cf21533e2",
+  "python": "3.12.14",
+  "numpy": "1.26.4",
+  "qiskit": "1.2.4",
+  "scipy": "1.17.1",
+  "ts_input_suite_sha256": "56783c8cc2014f945791f017787a34a801839b2636fb6da05d770e34b9ae35bd",
+  "ts_proposed_source": "recorded adaptive reference-statevector run; not rerun here",
+  "ts_proposed_protocol": {
+    "schema_version": "v5-holdout-report-2",
+    "frozen": {
+      "aa_mode": "adaptive",
+      "qual_lambda": 3,
+      "max_aa_iter": 8,
+      "candidate_count": 20,
+      "max_circuit_runs": 500,
+      "max_oracle_calls": 4000,
+      "max_per_cell": 2
+    },
+    "dqna_ts_sha256": "f494a86ea5965841bfd59c221d62e44feb1dc8571c36413164006f5980a98cbf",
+    "runner_sha256": "5fa1a5961313162fcd876557e1034cb7b60437c0319e9b5630b90cdfbeecc8a8",
+    "generator_sha256": "ad0065bae5197379d2b6533d0cf28151f90599759ea0ec93df6c3ad8bc86626c",
+    "suite": "holdout",
+    "suite_id": "holdout_seed20260702_n1060",
+    "suite_seed_or_manifest_sha": "generator_seed:20260702",
+    "suite_content_sha256": "56783c8cc2014f945791f017787a34a801839b2636fb6da05d770e34b9ae35bd",
+    "environment": {
+      "python": "3.12.3",
+      "qiskit": "1.2.4",
+      "numpy": "1.26.4"
+    },
+    "sampling_master_seed": 20260720,
+    "seed_derivation": "case_seed = int.from_bytes(sha256('<master>|<suite_id>|<case_key>'.encode()).digest()[:8], 'big') >> 1  (63-bit nonnegative)",
+    "with_legacy_diagnostic": false
+  },
+  "qos_nes_proposed": "unmodified main-branch quantum_solve(matrix,0,1); reference backend, top-K probability ranking, no finite-shot sampling",
+  "qos_top_k": 8,
+  "nes_top_k": 4,
+  "qos_flat_row_classical_branch_count": 477,
+  "normalization": "arithmetic mean of 100 * returned local utility / exhaustive local optimum; zero/zero=100",
+  "source_sha256": {
+    "adaptive_protocol.json": "d2d375a2e00abfd49a73c5ecc3ebba5ae1b8603bb0cb4ab880d4cdcd550d1fed",
+    "adaptive_refdefault.csv": "5aee13ef39e1d6ccf8b88a29890f894b2b5102d50f608974949239ba77acac77",
+    "snapshot_dqna_ts.py": "f494a86ea5965841bfd59c221d62e44feb1dc8571c36413164006f5980a98cbf",
+    "dqna_42.py": "d81145b77db8ff8c6b97e18b0c43f61879fb32749f7594f3e4853bd3ae95d596",
+    "dqna_qos.py": "dfc9c0a22c2ac79fd34d9c9459bcd7c5721ff6c77012e61a9e18a8dad6297f0e",
+    "ts_reference_per_input.csv": "8016a2f1d7e4e72e2a9d7948742a7686229bb5604d1e50cd6a0c3cfb26f451cf",
+    "validate_dqna_ts.py": "ad0065bae5197379d2b6533d0cf28151f90599759ea0ec93df6c3ad8bc86626c",
+    "validate_nes_suite.py": "cbda85fef68fe219fb4175c9e246d8303cdfb3e2788417969a72ed42d36ab72c",
+    "validate_qos_exhaustive.py": "433b4e959ad8cf667d05bb303f9e59c02ab9e795a70e24381ff7a8b3888cf871"
+  },
+  "validations": {
+    "ts_exact_input_hash": true,
+    "all_returned_new_assignments_feasible": true,
+    "hungarian_equals_independent_exhaustive_optimum": true,
+    "ts_recorded_score_has_feasible_witness": true
+  },
+  "boundary": "offline local solver benchmarks; distinct from original Fig.4 100-run closed-loop trajectories; no QPU/no noise; suites differ across use cases",
+  "elapsed_seconds": 27.39338970184326
+}

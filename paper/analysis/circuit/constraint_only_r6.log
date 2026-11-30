@@ -1,0 +1,33 @@
+{
+ "constraint": {
+  "best_seed": 7,
+  "shot_ms_min": 0.384696,
+  "shot_ms_median": 0.603336,
+  "cz_per_copy_best": 4158.833333333333,
+  "circuit_ms_best": 8.463312,
+  "with_init_rep_ms_best": 13.998159999999999,
+  "check": {
+   "accepted_states": 54,
+   "accepted_probability": 0.07407407407407197,
+   "max_rel_spread": 1.6861512186494562e-14
+  }
+ },
+ "lambda0": {
+  "best_seed": 1,
+  "shot_ms_min": 0.5048279999999999,
+  "shot_ms_median": 0.679364,
+  "cz_per_copy_best": 4672.166666666667,
+  "circuit_ms_best": 11.106215999999998,
+  "with_init_rep_ms_best": 16.641063999999997,
+  "check": {
+   "accepted_states": 54,
+   "accepted_probability": 0.07407407407407174,
+   "max_rel_spread": 1.5550061238656096e-14
+  }
+ },
+ "objective_T17": {
+  "best_seed": 9,
+  "shot_ms_min": 0.457568,
+  "cz_per_copy_best": 4839.666666666667
+ }
+}

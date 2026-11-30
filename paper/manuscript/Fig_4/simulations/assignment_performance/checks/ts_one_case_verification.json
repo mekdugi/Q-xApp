@@ -1,0 +1,13 @@
+{
+  "evaluated_cases": 1,
+  "final_complete": false,
+  "scores_match_recorded_run": true,
+  "solver_runner_generator_hashes_match": true,
+  "full_suite_hash_matches": true,
+  "environment": {
+    "python": "3.12.14",
+    "qiskit": "1.2.4",
+    "numpy": "1.26.4"
+  },
+  "execution": "original Qiskit reference-statevector circuit with seeded sampling"
+}

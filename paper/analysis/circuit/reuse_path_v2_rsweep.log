@@ -1,0 +1,326 @@
+template vs circuit_scalable_v2 worst overlap 1.0
+112 configurations: copies [1, 2, 3, 4, 5, 6, 7] x seeds 0-15, k = 1, 16 workers
+[1/112 66s] copies 7 seed 6 duration_dt 174765 shot 0.6991 ms with_delay 18.032 ms cz/copy 4812.7 rz {'rz': 336} bind 0.0 compile 58s
+[2/112 67s] copies 7 seed 5 duration_dt 240938 shot 0.9638 ms with_delay 23.061 ms cz/copy 4857.6 rz {'rz': 336} bind 0.0 compile 58s
+[3/112 67s] copies 7 seed 14 duration_dt 266630 shot 1.0665 ms with_delay 25.014 ms cz/copy 4861.0 rz {'rz': 336} bind 0.0 compile 58s
+[4/112 67s] copies 7 seed 13 duration_dt 191370 shot 0.7655 ms with_delay 19.294 ms cz/copy 4765.1 rz {'rz': 336} bind 0.0 compile 58s
+[5/112 67s] copies 7 seed 4 duration_dt 221042 shot 0.8842 ms with_delay 21.549 ms cz/copy 4881.3 rz {'rz': 336} bind 0.0 compile 58s
+[6/112 68s] copies 7 seed 11 duration_dt 233829 shot 0.9353 ms with_delay 22.521 ms cz/copy 4964.0 rz {'rz': 336} bind 0.0 compile 58s
+[7/112 68s] copies 7 seed 15 duration_dt 218196 shot 0.8728 ms with_delay 21.333 ms cz/copy 4943.0 rz {'rz': 336} bind 0.0 compile 59s
+[8/112 68s] copies 7 seed 12 duration_dt 215010 shot 0.8600 ms with_delay 21.091 ms cz/copy 4923.4 rz {'rz': 336} bind 0.0 compile 58s
+[9/112 68s] copies 7 seed 8 duration_dt 185082 shot 0.7403 ms with_delay 18.816 ms cz/copy 4913.0 rz {'rz': 336} bind 0.0 compile 59s
+[10/112 68s] copies 7 seed 7 duration_dt 240647 shot 0.9626 ms with_delay 23.039 ms cz/copy 4944.0 rz {'rz': 336} bind 0.0 compile 59s
+[11/112 68s] copies 7 seed 3 duration_dt 186866 shot 0.7475 ms with_delay 18.952 ms cz/copy 4889.1 rz {'rz': 336} bind 0.0 compile 59s
+[12/112 69s] copies 7 seed 9 duration_dt 149362 shot 0.5974 ms with_delay 16.102 ms cz/copy 4854.6 rz {'rz': 336} bind 0.0 compile 60s
+[13/112 69s] copies 7 seed 1 duration_dt 294832 shot 1.1793 ms with_delay 27.157 ms cz/copy 4894.7 rz {'rz': 336} bind 0.0 compile 60s
+[14/112 69s] copies 7 seed 2 duration_dt 241362 shot 0.9654 ms with_delay 23.094 ms cz/copy 5057.9 rz {'rz': 336} bind 0.0 compile 60s
+[15/112 69s] copies 7 seed 0 duration_dt 189698 shot 0.7588 ms with_delay 19.167 ms cz/copy 4918.6 rz {'rz': 336} bind 0.0 compile 60s
+[16/112 70s] copies 7 seed 10 duration_dt 207156 shot 0.8286 ms with_delay 20.494 ms cz/copy 4969.6 rz {'rz': 336} bind 0.0 compile 61s
+[17/112 120s] copies 6 seed 0 duration_dt 187920 shot 0.7517 ms with_delay 22.037 ms cz/copy 4866.5 rz {'rz': 288} bind 0.0 compile 49s
+[18/112 120s] copies 6 seed 3 duration_dt 145897 shot 0.5836 ms with_delay 18.339 ms cz/copy 4732.7 rz {'rz': 288} bind 0.0 compile 48s
+[19/112 120s] copies 6 seed 2 duration_dt 165485 shot 0.6619 ms with_delay 20.063 ms cz/copy 4710.0 rz {'rz': 288} bind 0.0 compile 49s
+[20/112 121s] copies 6 seed 1 duration_dt 155949 shot 0.6238 ms with_delay 19.224 ms cz/copy 4618.0 rz {'rz': 288} bind 0.0 compile 50s
+[21/112 121s] copies 6 seed 7 duration_dt 194719 shot 0.7789 ms with_delay 22.635 ms cz/copy 4812.5 rz {'rz': 288} bind 0.0 compile 49s
+[22/112 121s] copies 6 seed 8 duration_dt 130314 shot 0.5213 ms with_delay 16.968 ms cz/copy 4856.0 rz {'rz': 288} bind 0.0 compile 49s
+[23/112 122s] copies 6 seed 11 duration_dt 192624 shot 0.7705 ms with_delay 22.451 ms cz/copy 4734.3 rz {'rz': 288} bind 0.0 compile 49s
+[24/112 122s] copies 6 seed 4 duration_dt 174411 shot 0.6976 ms with_delay 20.848 ms cz/copy 4868.3 rz {'rz': 288} bind 0.0 compile 50s
+[25/112 122s] copies 6 seed 6 duration_dt 236860 shot 0.9474 ms with_delay 26.344 ms cz/copy 4805.5 rz {'rz': 288} bind 0.0 compile 50s
+[26/112 122s] copies 6 seed 10 duration_dt 183883 shot 0.7355 ms with_delay 21.682 ms cz/copy 4871.8 rz {'rz': 288} bind 0.0 compile 49s
+[27/112 123s] copies 6 seed 5 duration_dt 266635 shot 1.0665 ms with_delay 28.964 ms cz/copy 4893.3 rz {'rz': 288} bind 0.0 compile 51s
+[28/112 124s] copies 6 seed 12 duration_dt 184222 shot 0.7369 ms with_delay 21.712 ms cz/copy 4908.7 rz {'rz': 288} bind 0.0 compile 50s
+[29/112 125s] copies 6 seed 15 duration_dt 174825 shot 0.6993 ms with_delay 20.885 ms cz/copy 4784.7 rz {'rz': 288} bind 0.0 compile 50s
+[30/112 125s] copies 6 seed 9 duration_dt 114392 shot 0.4576 ms with_delay 15.566 ms cz/copy 4839.7 rz {'rz': 288} bind 0.0 compile 52s
+[31/112 125s] copies 6 seed 14 duration_dt 183769 shot 0.7351 ms with_delay 21.672 ms cz/copy 4732.8 rz {'rz': 288} bind 0.0 compile 51s
+[32/112 126s] copies 6 seed 13 duration_dt 142510 shot 0.5700 ms with_delay 18.041 ms cz/copy 4737.7 rz {'rz': 288} bind 0.0 compile 53s
+[33/112 162s] copies 5 seed 2 duration_dt 120402 shot 0.4816 ms with_delay 19.753 ms cz/copy 4756.4 rz {'rz': 240} bind 0.0 compile 39s
+[34/112 163s] copies 5 seed 4 duration_dt 171867 shot 0.6875 ms with_delay 25.312 ms cz/copy 4731.4 rz {'rz': 240} bind 0.0 compile 39s
+[35/112 164s] copies 5 seed 6 duration_dt 121143 shot 0.4846 ms with_delay 19.833 ms cz/copy 4773.8 rz {'rz': 240} bind 0.0 compile 38s
+[36/112 164s] copies 5 seed 7 duration_dt 185373 shot 0.7415 ms with_delay 26.770 ms cz/copy 4789.6 rz {'rz': 240} bind 0.0 compile 38s
+[37/112 164s] copies 5 seed 3 duration_dt 172188 shot 0.6888 ms with_delay 25.346 ms cz/copy 4804.2 rz {'rz': 240} bind 0.0 compile 39s
+[38/112 164s] copies 5 seed 5 duration_dt 147438 shot 0.5898 ms with_delay 22.673 ms cz/copy 4725.8 rz {'rz': 240} bind 0.0 compile 39s
+[39/112 166s] copies 5 seed 1 duration_dt 177900 shot 0.7116 ms with_delay 25.963 ms cz/copy 4710.0 rz {'rz': 240} bind 0.0 compile 42s
+[40/112 166s] copies 5 seed 10 duration_dt 152631 shot 0.6105 ms with_delay 23.234 ms cz/copy 4761.8 rz {'rz': 240} bind 0.0 compile 39s
+[41/112 167s] copies 5 seed 11 duration_dt 129705 shot 0.5188 ms with_delay 20.758 ms cz/copy 4843.2 rz {'rz': 240} bind 0.0 compile 40s
+[42/112 167s] copies 5 seed 9 duration_dt 226344 shot 0.9054 ms with_delay 31.195 ms cz/copy 4853.2 rz {'rz': 240} bind 0.0 compile 40s
+[43/112 167s] copies 5 seed 0 duration_dt 155871 shot 0.6235 ms with_delay 23.584 ms cz/copy 4793.6 rz {'rz': 240} bind 0.0 compile 44s
+[44/112 168s] copies 5 seed 12 duration_dt 126771 shot 0.5071 ms with_delay 20.441 ms cz/copy 4707.8 rz {'rz': 240} bind 0.0 compile 40s
+[45/112 168s] copies 5 seed 13 duration_dt 139475 shot 0.5579 ms with_delay 21.813 ms cz/copy 4803.2 rz {'rz': 240} bind 0.0 compile 40s
+[46/112 168s] copies 5 seed 8 duration_dt 156982 shot 0.6279 ms with_delay 23.704 ms cz/copy 4698.6 rz {'rz': 240} bind 0.0 compile 41s
+[47/112 173s] copies 5 seed 15 duration_dt 150868 shot 0.6035 ms with_delay 23.044 ms cz/copy 4780.0 rz {'rz': 240} bind 0.0 compile 39s
+[48/112 174s] copies 5 seed 14 duration_dt 175467 shot 0.7019 ms with_delay 25.700 ms cz/copy 4857.8 rz {'rz': 240} bind 0.0 compile 41s
+[49/112 198s] copies 4 seed 0 duration_dt 156858 shot 0.6274 ms with_delay 28.955 ms cz/copy 4908.5 rz {'rz': 192} bind 0.0 compile 32s
+[50/112 198s] copies 4 seed 3 duration_dt 147302 shot 0.5892 ms with_delay 27.694 ms cz/copy 4837.8 rz {'rz': 192} bind 0.0 compile 31s
+[51/112 198s] copies 4 seed 2 duration_dt 148498 shot 0.5940 ms with_delay 27.852 ms cz/copy 4771.2 rz {'rz': 192} bind 0.0 compile 31s
+[52/112 199s] copies 4 seed 1 duration_dt 135075 shot 0.5403 ms with_delay 26.080 ms cz/copy 4880.8 rz {'rz': 192} bind 0.0 compile 32s
+[53/112 200s] copies 4 seed 6 duration_dt 158070 shot 0.6323 ms with_delay 29.115 ms cz/copy 4791.5 rz {'rz': 192} bind 0.0 compile 31s
+[54/112 200s] copies 4 seed 4 duration_dt 102081 shot 0.4083 ms with_delay 21.725 ms cz/copy 4753.5 rz {'rz': 192} bind 0.0 compile 33s
+[55/112 201s] copies 4 seed 9 duration_dt 156597 shot 0.6264 ms with_delay 28.921 ms cz/copy 4665.5 rz {'rz': 192} bind 0.0 compile 31s
+[56/112 201s] copies 4 seed 10 duration_dt 101589 shot 0.4064 ms with_delay 21.660 ms cz/copy 4801.8 rz {'rz': 192} bind 0.0 compile 31s
+[57/112 203s] copies 4 seed 5 duration_dt 163371 shot 0.6535 ms with_delay 29.815 ms cz/copy 4930.0 rz {'rz': 192} bind 0.0 compile 34s
+[58/112 205s] copies 4 seed 13 duration_dt 99720 shot 0.3989 ms with_delay 21.413 ms cz/copy 4767.5 rz {'rz': 192} bind 0.0 compile 30s
+[59/112 205s] copies 4 seed 7 duration_dt 178566 shot 0.7143 ms with_delay 31.821 ms cz/copy 4825.5 rz {'rz': 192} bind 0.0 compile 34s
+[60/112 205s] copies 4 seed 8 duration_dt 184674 shot 0.7387 ms with_delay 32.627 ms cz/copy 4814.2 rz {'rz': 192} bind 0.0 compile 33s
+[61/112 205s] copies 4 seed 12 duration_dt 165387 shot 0.6615 ms with_delay 30.081 ms cz/copy 4843.8 rz {'rz': 192} bind 0.0 compile 32s
+[62/112 205s] copies 4 seed 14 duration_dt 91001 shot 0.3640 ms with_delay 20.262 ms cz/copy 4703.5 rz {'rz': 192} bind 0.0 compile 28s
+[63/112 206s] copies 4 seed 11 duration_dt 152208 shot 0.6088 ms with_delay 28.341 ms cz/copy 4715.5 rz {'rz': 192} bind 0.0 compile 33s
+[64/112 209s] copies 4 seed 15 duration_dt 172662 shot 0.6906 ms with_delay 31.041 ms cz/copy 4813.5 rz {'rz': 192} bind 0.0 compile 29s
+[65/112 222s] copies 3 seed 0 duration_dt 92178 shot 0.3687 ms with_delay 27.223 ms cz/copy 4893.3 rz {'rz': 144} bind 0.0 compile 22s
+[66/112 223s] copies 3 seed 1 duration_dt 103713 shot 0.4149 ms with_delay 29.253 ms cz/copy 4849.3 rz {'rz': 144} bind 0.0 compile 23s
+[67/112 224s] copies 3 seed 2 duration_dt 165684 shot 0.6627 ms with_delay 40.160 ms cz/copy 4830.0 rz {'rz': 144} bind 0.0 compile 24s
+[68/112 225s] copies 3 seed 3 duration_dt 91227 shot 0.3649 ms with_delay 27.056 ms cz/copy 4908.0 rz {'rz': 144} bind 0.0 compile 24s
+[69/112 228s] copies 3 seed 4 duration_dt 88938 shot 0.3558 ms with_delay 26.653 ms cz/copy 4853.7 rz {'rz': 144} bind 0.0 compile 25s
+[70/112 228s] copies 3 seed 5 duration_dt 91026 shot 0.3641 ms with_delay 27.021 ms cz/copy 4816.7 rz {'rz': 144} bind 0.0 compile 25s
+[71/112 228s] copies 3 seed 7 duration_dt 143771 shot 0.5751 ms with_delay 36.304 ms cz/copy 4873.3 rz {'rz': 144} bind 0.0 compile 24s
+[72/112 230s] copies 3 seed 6 duration_dt 125391 shot 0.5016 ms with_delay 33.069 ms cz/copy 4821.0 rz {'rz': 144} bind 0.0 compile 26s
+[73/112 230s] copies 3 seed 8 duration_dt 166056 shot 0.6642 ms with_delay 40.226 ms cz/copy 4840.0 rz {'rz': 144} bind 0.0 compile 24s
+[74/112 231s] copies 3 seed 9 duration_dt 90846 shot 0.3634 ms with_delay 26.989 ms cz/copy 4951.0 rz {'rz': 144} bind 0.0 compile 23s
+[75/112 231s] copies 3 seed 11 duration_dt 92547 shot 0.3702 ms with_delay 27.288 ms cz/copy 4788.7 rz {'rz': 144} bind 0.0 compile 23s
+[76/112 231s] copies 3 seed 10 duration_dt 89029 shot 0.3561 ms with_delay 26.669 ms cz/copy 4817.3 rz {'rz': 144} bind 0.0 compile 23s
+[77/112 232s] copies 3 seed 12 duration_dt 150294 shot 0.6012 ms with_delay 37.452 ms cz/copy 4788.0 rz {'rz': 144} bind 0.0 compile 24s
+[78/112 233s] copies 3 seed 13 duration_dt 150480 shot 0.6019 ms with_delay 37.484 ms cz/copy 4844.3 rz {'rz': 144} bind 0.0 compile 24s
+[79/112 234s] copies 3 seed 15 duration_dt 89329 shot 0.3573 ms with_delay 26.722 ms cz/copy 4783.0 rz {'rz': 144} bind 0.0 compile 21s
+[80/112 235s] copies 3 seed 14 duration_dt 113565 shot 0.4543 ms with_delay 30.987 ms cz/copy 4862.3 rz {'rz': 144} bind 0.0 compile 26s
+[81/112 239s] copies 2 seed 0 duration_dt 159876 shot 0.6395 ms with_delay 58.707 ms cz/copy 4844.5 rz {'rz': 96} bind 0.0 compile 15s
+[82/112 241s] copies 2 seed 1 duration_dt 87753 shot 0.3510 ms with_delay 39.667 ms cz/copy 4906.5 rz {'rz': 96} bind 0.0 compile 15s
+[83/112 243s] copies 2 seed 2 duration_dt 88002 shot 0.3520 ms with_delay 39.733 ms cz/copy 4934.0 rz {'rz': 96} bind 0.0 compile 16s
+[84/112 243s] copies 2 seed 3 duration_dt 89208 shot 0.3568 ms with_delay 40.051 ms cz/copy 4870.0 rz {'rz': 96} bind 0.0 compile 16s
+[85/112 245s] copies 2 seed 4 duration_dt 114738 shot 0.4590 ms with_delay 46.791 ms cz/copy 4807.0 rz {'rz': 96} bind 0.0 compile 15s
+[86/112 246s] copies 2 seed 6 duration_dt 159543 shot 0.6382 ms with_delay 58.619 ms cz/copy 5024.5 rz {'rz': 96} bind 0.0 compile 16s
+[87/112 246s] copies 2 seed 5 duration_dt 88872 shot 0.3555 ms with_delay 39.962 ms cz/copy 4905.5 rz {'rz': 96} bind 0.0 compile 16s
+[88/112 248s] copies 2 seed 7 duration_dt 86858 shot 0.3474 ms with_delay 39.431 ms cz/copy 4813.0 rz {'rz': 96} bind 0.0 compile 16s
+[89/112 248s] copies 1 seed 0 duration_dt 86658 shot 0.3466 ms with_delay 78.755 ms cz/copy 4784.0 rz {'rz': 48} bind 0.0 compile 7s
+[90/112 248s] copies 1 seed 1 duration_dt 86211 shot 0.3448 ms with_delay 78.519 ms cz/copy 4851.0 rz {'rz': 48} bind 0.0 compile 6s
+[91/112 249s] copies 2 seed 9 duration_dt 88098 shot 0.3524 ms with_delay 39.758 ms cz/copy 4901.0 rz {'rz': 96} bind 0.0 compile 16s
+[92/112 249s] copies 2 seed 11 duration_dt 117432 shot 0.4697 ms with_delay 47.502 ms cz/copy 4847.0 rz {'rz': 96} bind 0.0 compile 15s
+[93/112 249s] copies 2 seed 13 duration_dt 88329 shot 0.3533 ms with_delay 39.819 ms cz/copy 4816.5 rz {'rz': 96} bind 0.0 compile 15s
+[94/112 249s] copies 2 seed 8 duration_dt 90207 shot 0.3608 ms with_delay 40.315 ms cz/copy 4848.0 rz {'rz': 96} bind 0.0 compile 17s
+[95/112 250s] copies 2 seed 10 duration_dt 88674 shot 0.3547 ms with_delay 39.910 ms cz/copy 4881.5 rz {'rz': 96} bind 0.0 compile 16s
+[96/112 250s] copies 2 seed 12 duration_dt 89394 shot 0.3576 ms with_delay 40.100 ms cz/copy 4831.5 rz {'rz': 96} bind 0.0 compile 15s
+[97/112 251s] copies 1 seed 2 duration_dt 87276 shot 0.3491 ms with_delay 79.082 ms cz/copy 4846.0 rz {'rz': 48} bind 0.0 compile 7s
+[98/112 251s] copies 1 seed 3 duration_dt 88332 shot 0.3533 ms with_delay 79.639 ms cz/copy 4838.0 rz {'rz': 48} bind 0.0 compile 7s
+[99/112 252s] copies 2 seed 15 duration_dt 86211 shot 0.3448 ms with_delay 39.260 ms cz/copy 4782.0 rz {'rz': 96} bind 0.0 compile 14s
+[100/112 253s] copies 2 seed 14 duration_dt 87615 shot 0.3505 ms with_delay 39.630 ms cz/copy 4802.0 rz {'rz': 96} bind 0.0 compile 16s
+[101/112 254s] copies 1 seed 4 duration_dt 85368 shot 0.3415 ms with_delay 78.074 ms cz/copy 4901.0 rz {'rz': 48} bind 0.0 compile 8s
+[102/112 254s] copies 1 seed 6 duration_dt 88652 shot 0.3546 ms with_delay 79.808 ms cz/copy 4754.0 rz {'rz': 48} bind 0.0 compile 7s
+[103/112 255s] copies 1 seed 5 duration_dt 89421 shot 0.3577 ms with_delay 80.214 ms cz/copy 4972.0 rz {'rz': 48} bind 0.0 compile 8s
+[104/112 256s] copies 1 seed 7 duration_dt 86430 shot 0.3457 ms with_delay 78.635 ms cz/copy 4789.0 rz {'rz': 48} bind 0.0 compile 7s
+[105/112 256s] copies 1 seed 9 duration_dt 82270 shot 0.3291 ms with_delay 76.439 ms cz/copy 4583.0 rz {'rz': 48} bind 0.0 compile 7s
+[106/112 256s] copies 1 seed 11 duration_dt 83393 shot 0.3336 ms with_delay 77.032 ms cz/copy 4648.0 rz {'rz': 48} bind 0.0 compile 6s
+[107/112 256s] copies 1 seed 10 duration_dt 87924 shot 0.3517 ms with_delay 79.424 ms cz/copy 4857.0 rz {'rz': 48} bind 0.0 compile 6s
+[108/112 256s] copies 1 seed 8 duration_dt 86007 shot 0.3440 ms with_delay 78.412 ms cz/copy 4965.0 rz {'rz': 48} bind 0.0 compile 7s
+[109/112 256s] copies 1 seed 12 duration_dt 83349 shot 0.3334 ms with_delay 77.008 ms cz/copy 4805.0 rz {'rz': 48} bind 0.0 compile 6s
+[110/112 256s] copies 1 seed 13 duration_dt 87884 shot 0.3515 ms with_delay 79.403 ms cz/copy 4775.0 rz {'rz': 48} bind 0.0 compile 6s
+[111/112 256s] copies 1 seed 15 duration_dt 89322 shot 0.3573 ms with_delay 80.162 ms cz/copy 4741.0 rz {'rz': 48} bind 0.0 compile 6s
+[112/112 257s] copies 1 seed 14 duration_dt 86142 shot 0.3446 ms with_delay 78.483 ms cz/copy 4891.0 rz {'rz': 48} bind 0.0 compile 6s
+{
+ "samples": 132,
+ "shots_rule": "ceil(132 / copies)",
+ "delay_ms": 0.25,
+ "k": 1,
+ "seeds": 16,
+ "template_overlap_worst": 1.0,
+ "configurations": 112,
+ "failed": [],
+ "per_copies": {
+  "1": {
+   "shots": 132,
+   "samples": 132,
+   "configurations": 16,
+   "succeeded": 16,
+   "failed_seeds": [],
+   "shot_ms": {
+    "min": 0.32908,
+    "min_seed": 9,
+    "median": 0.346176,
+    "max": 0.357684
+   },
+   "active_ms": {
+    "min": 43.438559999999995,
+    "min_seed": 9,
+    "median": 45.695232,
+    "max": 47.214287999999996
+   },
+   "with_delay_ms": {
+    "min": 76.43856000000001,
+    "min_seed": 9,
+    "median": 78.695232,
+    "max": 80.214288
+   },
+   "cz_per_copy_median": 4821.5
+  },
+  "2": {
+   "shots": 66,
+   "samples": 132,
+   "configurations": 16,
+   "succeeded": 16,
+   "failed_seeds": [],
+   "shot_ms": {
+    "min": 0.344844,
+    "min_seed": 15,
+    "median": 0.35509199999999996,
+    "max": 0.639504
+   },
+   "active_ms": {
+    "min": 22.759704,
+    "min_seed": 15,
+    "median": 23.436072,
+    "max": 42.207263999999995
+   },
+   "with_delay_ms": {
+    "min": 39.25970399999999,
+    "min_seed": 15,
+    "median": 39.936072,
+    "max": 58.707263999999995
+   },
+   "cz_per_copy_median": 4847.5
+  },
+  "3": {
+   "shots": 44,
+   "samples": 132,
+   "configurations": 16,
+   "succeeded": 16,
+   "failed_seeds": [],
+   "shot_ms": {
+    "min": 0.35575199999999996,
+    "min_seed": 4,
+    "median": 0.39252,
+    "max": 0.6642239999999999
+   },
+   "active_ms": {
+    "min": 15.653087999999999,
+    "min_seed": 4,
+    "median": 17.27088,
+    "max": 29.225856
+   },
+   "with_delay_ms": {
+    "min": 26.653087999999997,
+    "min_seed": 4,
+    "median": 28.27088,
+    "max": 40.22585599999999
+   },
+   "cz_per_copy_median": 4842.166666666666
+  },
+  "4": {
+   "shots": 33,
+   "samples": 132,
+   "configurations": 16,
+   "succeeded": 16,
+   "failed_seeds": [],
+   "shot_ms": {
+    "min": 0.364004,
+    "min_seed": 14,
+    "median": 0.61761,
+    "max": 0.738696
+   },
+   "active_ms": {
+    "min": 12.012132,
+    "min_seed": 14,
+    "median": 20.38113,
+    "max": 24.376967999999998
+   },
+   "with_delay_ms": {
+    "min": 20.262132,
+    "min_seed": 14,
+    "median": 28.63113,
+    "max": 32.626968
+   },
+   "cz_per_copy_median": 4807.625
+  },
+  "5": {
+   "shots": 27,
+   "samples": 135,
+   "configurations": 16,
+   "succeeded": 16,
+   "failed_seeds": [],
+   "shot_ms": {
+    "min": 0.481608,
+    "min_seed": 2,
+    "median": 0.6170039999999999,
+    "max": 0.905376
+   },
+   "active_ms": {
+    "min": 13.003416,
+    "min_seed": 2,
+    "median": 16.659107999999996,
+    "max": 24.445152
+   },
+   "with_delay_ms": {
+    "min": 19.753416,
+    "min_seed": 2,
+    "median": 23.409107999999996,
+    "max": 31.195152
+   },
+   "cz_per_copy_median": 4776.9
+  },
+  "6": {
+   "shots": 22,
+   "samples": 132,
+   "configurations": 16,
+   "succeeded": 16,
+   "failed_seeds": [],
+   "shot_ms": {
+    "min": 0.457568,
+    "min_seed": 9,
+    "median": 0.7171879999999999,
+    "max": 1.06654
+   },
+   "active_ms": {
+    "min": 10.066495999999999,
+    "min_seed": 9,
+    "median": 15.778136,
+    "max": 23.46388
+   },
+   "with_delay_ms": {
+    "min": 15.566495999999999,
+    "min_seed": 9,
+    "median": 21.278135999999996,
+    "max": 28.96388
+   },
+   "cz_per_copy_median": 4809.0
+  },
+  "7": {
+   "shots": 19,
+   "samples": 133,
+   "configurations": 16,
+   "succeeded": 16,
+   "failed_seeds": [],
+   "shot_ms": {
+    "min": 0.597448,
+    "min_seed": 9,
+    "median": 0.866412,
+    "max": 1.179328
+   },
+   "active_ms": {
+    "min": 11.351512,
+    "min_seed": 9,
+    "median": 16.461827999999997,
+    "max": 22.407232
+   },
+   "with_delay_ms": {
+    "min": 16.101512,
+    "min_seed": 9,
+    "median": 21.211828,
+    "max": 27.157232
+   },
+   "cz_per_copy_median": 4903.857142857143
+  }
+ },
+ "best_copies_by_min_with_delay_ms": 6,
+ "best_copies_by_median_with_delay_ms": 7,
+ "r6_vs_reuse_path_v2": {
+  "seeds_compared": 16,
+  "missing_seeds": [],
+  "differences": [],
+  "identical": true,
+  "seed9": {
+   "shot_ms": 0.457568,
+   "shots": 22,
+   "with_delay_ms": 15.566495999999999,
+   "budget_22x(0.4576+0.252)_ms": 15.6112,
+   "difference_ms": -0.04470400000000119,
+   "same_at_0.1_ms": true,
+   "delay_ms_used": 0.25
+  }
+ },
+ "wall_seconds": 257.3910000002943
+}

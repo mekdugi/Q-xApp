@@ -1,0 +1,51 @@
+{
+  "number_of_methods": 8,
+  "ue_order": "Fig.4 original UE ID order, without utility or utility/PRB sorting",
+  "local_search": "source-defined utility link-order start plus up to three strict-improvement move/swap passes",
+  "common_neighborhood_and_pool_cap": "unchanged one/two-UE neighborhood, P=16",
+  "raw_data_sha256": "41dd783c8bb4bf9c06a97e4e1c1acf23c77115976852d8563c9024d5ad434ded",
+  "networks": 100,
+  "random_orders_per_network": 20,
+  "original_ID_cases_excluded_from_plotted_average": true,
+  "all_other_curve_coordinates_unchanged": true,
+  "simulation_rerun_for_plot": false,
+  "ue_order_color": "#56B4E9",
+  "local_search_color": "#1F5FBF",
+  "coordination_arrow_y": 60.0,
+  "coordination_text_y": 60.7,
+  "legend": "compact centered frame, three groups",
+  "curves": {
+    "qxapp_p8": {
+      "initial": 71.08502246656587,
+      "final": 94.03324487305868
+    },
+    "qxapp_p16": {
+      "initial": 71.08502246656587,
+      "final": 96.36513059862214
+    },
+    "qxapp_p32": {
+      "initial": 71.08502246656587,
+      "final": 98.20208903442493
+    },
+    "exact_topp_p16": {
+      "initial": 71.08502246656587,
+      "final": 96.36043074074831
+    },
+    "ue_order_nbhd_p16": {
+      "initial": 64.3792362766236,
+      "final": 81.85399866579581
+    },
+    "local_search_nbhd_p16": {
+      "initial": 65.02453950852329,
+      "final": 89.04875572114265
+    },
+    "fixed_priority_conmit": {
+      "initial": 69.93297615278833,
+      "final": 85.88217310668117
+    },
+    "negotiation_conmit": {
+      "initial": 69.93297615278833,
+      "final": 96.78677077378286
+    }
+  }
+}

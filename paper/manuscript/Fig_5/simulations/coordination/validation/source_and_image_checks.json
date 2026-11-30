@@ -1,0 +1,15 @@
+{
+  "coordinator_function_AST_matches_frozen_runner": [
+    "best_measured_alternative",
+    "gap_coordination",
+    "masked_top1_completion",
+    "validate_action"
+  ],
+  "PNG_size": [
+    7680,
+    4320
+  ],
+  "PNG_pixels_identical_after_full_reproduction": true,
+  "all_23_figure_coordinates_match": true,
+  "max_baseline_numeric_difference": 0.0
+}

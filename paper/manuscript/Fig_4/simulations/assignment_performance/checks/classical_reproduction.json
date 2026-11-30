@@ -1,0 +1,24 @@
+{
+  "mode": "classical",
+  "variant": "both",
+  "per_input_rows_matched": 31708,
+  "summary_rows_matched": 12,
+  "png_pixel_matches": [
+    "fig4_local_utility.png",
+    "fig4_with_local_utility.png",
+    "fig4_local_utility_labeled.png",
+    "fig4_with_local_utility_labeled.png"
+  ],
+  "numeric_tolerance": 1e-09,
+  "input_sha256": "c7f297177158f4d860794f394078993bcd4651f61e5e8ededdffdb6d468fe25f",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8",
+    "qiskit": "1.2.4",
+    "pillow": "13.0.0"
+  },
+  "quantum_execution": "No new quantum execution",
+  "passed": true
+}

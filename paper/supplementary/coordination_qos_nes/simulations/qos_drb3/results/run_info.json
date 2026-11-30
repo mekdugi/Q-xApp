@@ -1,0 +1,1043 @@
+{
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199
+  ],
+  "drb_budgets": [
+    7,
+    7,
+    6
+  ],
+  "class_probabilities": {
+    "best_effort": 0.5,
+    "gbr": 0.3,
+    "delay_critical": 0.2
+  },
+  "fitness": {
+    "delay_critical": [
+      1.5,
+      1.3,
+      1.1
+    ],
+    "gbr": [
+      1.1,
+      1.25,
+      1.0
+    ],
+    "best_effort": [
+      0.8,
+      0.9,
+      1.0
+    ]
+  },
+  "K": 16,
+  "shots": 1024,
+  "amplification_rounds": 22,
+  "milp_crosscheck_seed": 100,
+  "all_gap_coordination_resolved": true,
+  "per_seed": [
+    {
+      "seed": 100,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 46,
+        "gbr": 24,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 101,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 42,
+        "gbr": 22,
+        "delay_critical": 22
+      }
+    },
+    {
+      "seed": 102,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 35,
+        "gbr": 28,
+        "delay_critical": 23
+      }
+    },
+    {
+      "seed": 103,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 42,
+        "gbr": 25,
+        "delay_critical": 19
+      }
+    },
+    {
+      "seed": 104,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 39,
+        "gbr": 31,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 105,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 41,
+        "gbr": 30,
+        "delay_critical": 15
+      }
+    },
+    {
+      "seed": 106,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 35,
+        "gbr": 28,
+        "delay_critical": 23
+      }
+    },
+    {
+      "seed": 107,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 44,
+        "gbr": 20,
+        "delay_critical": 22
+      }
+    },
+    {
+      "seed": 108,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 49,
+        "gbr": 24,
+        "delay_critical": 13
+      }
+    },
+    {
+      "seed": 109,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 44,
+        "gbr": 21,
+        "delay_critical": 21
+      }
+    },
+    {
+      "seed": 110,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 40,
+        "gbr": 24,
+        "delay_critical": 22
+      }
+    },
+    {
+      "seed": 111,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 41,
+        "gbr": 27,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 112,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 43,
+        "gbr": 26,
+        "delay_critical": 17
+      }
+    },
+    {
+      "seed": 113,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 26,
+        "delay_critical": 15
+      }
+    },
+    {
+      "seed": 114,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 20,
+        "delay_critical": 21
+      }
+    },
+    {
+      "seed": 115,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 50,
+        "gbr": 24,
+        "delay_critical": 12
+      }
+    },
+    {
+      "seed": 116,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 35,
+        "gbr": 29,
+        "delay_critical": 22
+      }
+    },
+    {
+      "seed": 117,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 44,
+        "gbr": 25,
+        "delay_critical": 17
+      }
+    },
+    {
+      "seed": 118,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 43,
+        "gbr": 26,
+        "delay_critical": 17
+      }
+    },
+    {
+      "seed": 119,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 44,
+        "gbr": 26,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 120,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 44,
+        "gbr": 28,
+        "delay_critical": 14
+      }
+    },
+    {
+      "seed": 121,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 40,
+        "gbr": 28,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 122,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 46,
+        "gbr": 23,
+        "delay_critical": 17
+      }
+    },
+    {
+      "seed": 123,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 42,
+        "gbr": 31,
+        "delay_critical": 13
+      }
+    },
+    {
+      "seed": 124,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 40,
+        "gbr": 28,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 125,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 39,
+        "gbr": 26,
+        "delay_critical": 21
+      }
+    },
+    {
+      "seed": 126,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 52,
+        "gbr": 22,
+        "delay_critical": 12
+      }
+    },
+    {
+      "seed": 127,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 26,
+        "delay_critical": 15
+      }
+    },
+    {
+      "seed": 128,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 44,
+        "gbr": 28,
+        "delay_critical": 14
+      }
+    },
+    {
+      "seed": 129,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 39,
+        "gbr": 28,
+        "delay_critical": 19
+      }
+    },
+    {
+      "seed": 130,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 34,
+        "gbr": 26,
+        "delay_critical": 26
+      }
+    },
+    {
+      "seed": 131,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 40,
+        "gbr": 26,
+        "delay_critical": 20
+      }
+    },
+    {
+      "seed": 132,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 39,
+        "gbr": 35,
+        "delay_critical": 12
+      }
+    },
+    {
+      "seed": 133,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 41,
+        "gbr": 19,
+        "delay_critical": 26
+      }
+    },
+    {
+      "seed": 134,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 50,
+        "gbr": 22,
+        "delay_critical": 14
+      }
+    },
+    {
+      "seed": 135,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 43,
+        "gbr": 23,
+        "delay_critical": 20
+      }
+    },
+    {
+      "seed": 136,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 32,
+        "gbr": 33,
+        "delay_critical": 21
+      }
+    },
+    {
+      "seed": 137,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 42,
+        "gbr": 23,
+        "delay_critical": 21
+      }
+    },
+    {
+      "seed": 138,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 48,
+        "gbr": 24,
+        "delay_critical": 14
+      }
+    },
+    {
+      "seed": 139,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 39,
+        "gbr": 32,
+        "delay_critical": 15
+      }
+    },
+    {
+      "seed": 140,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 27,
+        "delay_critical": 14
+      }
+    },
+    {
+      "seed": 141,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 32,
+        "gbr": 33,
+        "delay_critical": 21
+      }
+    },
+    {
+      "seed": 142,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 46,
+        "gbr": 23,
+        "delay_critical": 17
+      }
+    },
+    {
+      "seed": 143,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 42,
+        "gbr": 31,
+        "delay_critical": 13
+      }
+    },
+    {
+      "seed": 144,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 37,
+        "gbr": 29,
+        "delay_critical": 20
+      }
+    },
+    {
+      "seed": 145,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 35,
+        "gbr": 36,
+        "delay_critical": 15
+      }
+    },
+    {
+      "seed": 146,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 40,
+        "gbr": 30,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 147,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 28,
+        "delay_critical": 13
+      }
+    },
+    {
+      "seed": 148,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 48,
+        "gbr": 26,
+        "delay_critical": 12
+      }
+    },
+    {
+      "seed": 149,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 38,
+        "gbr": 27,
+        "delay_critical": 21
+      }
+    },
+    {
+      "seed": 150,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 41,
+        "gbr": 30,
+        "delay_critical": 15
+      }
+    },
+    {
+      "seed": 151,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 41,
+        "gbr": 29,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 152,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 42,
+        "gbr": 25,
+        "delay_critical": 19
+      }
+    },
+    {
+      "seed": 153,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 37,
+        "gbr": 27,
+        "delay_critical": 22
+      }
+    },
+    {
+      "seed": 154,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 54,
+        "gbr": 19,
+        "delay_critical": 13
+      }
+    },
+    {
+      "seed": 155,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 22,
+        "delay_critical": 19
+      }
+    },
+    {
+      "seed": 156,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 42,
+        "gbr": 26,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 157,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 50,
+        "gbr": 16,
+        "delay_critical": 20
+      }
+    },
+    {
+      "seed": 158,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 39,
+        "gbr": 28,
+        "delay_critical": 19
+      }
+    },
+    {
+      "seed": 159,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 36,
+        "gbr": 28,
+        "delay_critical": 22
+      }
+    },
+    {
+      "seed": 160,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 39,
+        "gbr": 27,
+        "delay_critical": 20
+      }
+    },
+    {
+      "seed": 161,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 43,
+        "gbr": 25,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 162,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 33,
+        "gbr": 28,
+        "delay_critical": 25
+      }
+    },
+    {
+      "seed": 163,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 23,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 164,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 38,
+        "gbr": 28,
+        "delay_critical": 20
+      }
+    },
+    {
+      "seed": 165,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 48,
+        "gbr": 28,
+        "delay_critical": 10
+      }
+    },
+    {
+      "seed": 166,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 40,
+        "gbr": 28,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 167,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 46,
+        "gbr": 23,
+        "delay_critical": 17
+      }
+    },
+    {
+      "seed": 168,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 21,
+        "delay_critical": 20
+      }
+    },
+    {
+      "seed": 169,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 43,
+        "gbr": 27,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 170,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 23,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 171,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 41,
+        "gbr": 30,
+        "delay_critical": 15
+      }
+    },
+    {
+      "seed": 172,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 25,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 173,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 42,
+        "gbr": 28,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 174,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 42,
+        "gbr": 25,
+        "delay_critical": 19
+      }
+    },
+    {
+      "seed": 175,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 46,
+        "gbr": 22,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 176,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 51,
+        "gbr": 18,
+        "delay_critical": 17
+      }
+    },
+    {
+      "seed": 177,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 36,
+        "gbr": 32,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 178,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 41,
+        "gbr": 26,
+        "delay_critical": 19
+      }
+    },
+    {
+      "seed": 179,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 42,
+        "gbr": 25,
+        "delay_critical": 19
+      }
+    },
+    {
+      "seed": 180,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 50,
+        "gbr": 18,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 181,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 25,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 182,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 35,
+        "gbr": 34,
+        "delay_critical": 17
+      }
+    },
+    {
+      "seed": 183,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 26,
+        "delay_critical": 15
+      }
+    },
+    {
+      "seed": 184,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 47,
+        "gbr": 23,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 185,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 37,
+        "gbr": 29,
+        "delay_critical": 20
+      }
+    },
+    {
+      "seed": 186,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 44,
+        "gbr": 24,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 187,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 41,
+        "gbr": 29,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 188,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 40,
+        "gbr": 26,
+        "delay_critical": 20
+      }
+    },
+    {
+      "seed": 189,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 39,
+        "gbr": 29,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 190,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 38,
+        "gbr": 31,
+        "delay_critical": 17
+      }
+    },
+    {
+      "seed": 191,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 45,
+        "gbr": 31,
+        "delay_critical": 10
+      }
+    },
+    {
+      "seed": 192,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 43,
+        "gbr": 30,
+        "delay_critical": 13
+      }
+    },
+    {
+      "seed": 193,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 36,
+        "gbr": 29,
+        "delay_critical": 21
+      }
+    },
+    {
+      "seed": 194,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 47,
+        "gbr": 21,
+        "delay_critical": 18
+      }
+    },
+    {
+      "seed": 195,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 40,
+        "gbr": 30,
+        "delay_critical": 16
+      }
+    },
+    {
+      "seed": 196,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 40,
+        "gbr": 22,
+        "delay_critical": 24
+      }
+    },
+    {
+      "seed": 197,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 46,
+        "gbr": 26,
+        "delay_critical": 14
+      }
+    },
+    {
+      "seed": 198,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 47,
+        "gbr": 16,
+        "delay_critical": 23
+      }
+    },
+    {
+      "seed": 199,
+      "gap_coordination_resolved": true,
+      "class_counts": {
+        "best_effort": 42,
+        "gbr": 25,
+        "delay_critical": 19
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+    "numpy": "2.5.3"
+  },
+  "elapsed_seconds": 10.918300740000001
+}

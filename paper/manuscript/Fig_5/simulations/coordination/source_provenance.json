@@ -1,0 +1,9 @@
+{
+  "source_hashes": {
+    "plot_fig5.py": "b0ecabd2bce26cd4c36a0347d7b2e06b22024191ebe4e765890023df82260e83",
+    "figure_style.py": "3bf63db9f5a316ba7943f4f55cdab6075b264359e47c4247a7edcad69fdaaf49",
+    "experiment/output/raw.csv": "41dd783c8bb4bf9c06a97e4e1c1acf23c77115976852d8563c9024d5ad434ded",
+    "data/figure_data.csv": "0bce26666af764ca95adfc15c7d34908da62330b1094ad9f493db2d358f54b07"
+  },
+  "visual_check": "Eight methods; UE-order sky blue, local search blue; compact legend fits its frame"
+}

@@ -1,0 +1,39 @@
+panel,method,L_position,mean_percent
+qos,Q-xApp,1.0,70.23690578324054
+qos,Q-xApp,1.5,96.09905480421696
+qos,Exact top-utility pool,1.0,70.23690578324054
+qos,Exact top-utility pool,1.5,96.09905480421696
+qos,Pair-swap refinement + neighbor pool,1.0,67.66161728966291
+qos,Pair-swap refinement + neighbor pool,1.5,91.77314999883868
+qos,Sequential greedy + neighbor pool,1.0,63.65073644622593
+qos,Sequential greedy + neighbor pool,1.5,79.56741684737314
+qos,Fixed-priority ConMit,1.0,70.12628538636712
+qos,Fixed-priority ConMit,1.5,85.81510877589811
+qos,Negotiation-based ConMit,1.0,70.12628538636712
+qos,Negotiation-based ConMit,2.0,87.20979200950823
+qos,Negotiation-based ConMit,3.0,88.74864874673644
+qos,Negotiation-based ConMit,4.0,90.49170297889539
+qos,Negotiation-based ConMit,5.0,92.33694961237408
+qos,Negotiation-based ConMit,6.0,93.96014105706223
+qos,Negotiation-based ConMit,7.0,95.11815399783225
+qos,Negotiation-based ConMit,8.0,95.85942819581176
+qos,Negotiation-based ConMit,9.0,96.22331604512428
+nes,Q-xApp,1.0,74.82192656421041
+nes,Q-xApp,1.5,99.04491497128858
+nes,Exact top-utility pool,1.0,74.82192656421041
+nes,Exact top-utility pool,1.5,99.09175000855787
+nes,Pair-swap refinement + neighbor pool,1.0,69.20005665839834
+nes,Pair-swap refinement + neighbor pool,1.5,91.57248411440405
+nes,Sequential greedy + neighbor pool,1.0,69.43992080178577
+nes,Sequential greedy + neighbor pool,1.5,84.96511896240423
+nes,Fixed-priority ConMit,1.0,75.3838259722542
+nes,Fixed-priority ConMit,1.5,88.4037864168517
+nes,Negotiation-based ConMit,1.0,75.3838259722542
+nes,Negotiation-based ConMit,2.0,90.65822871591581
+nes,Negotiation-based ConMit,3.0,92.80497571015665
+nes,Negotiation-based ConMit,4.0,95.14796152975693
+nes,Negotiation-based ConMit,5.0,96.83370467292396
+nes,Negotiation-based ConMit,6.0,97.6704484243337
+nes,Negotiation-based ConMit,7.0,98.0469419455893
+nes,Negotiation-based ConMit,8.0,98.09100419431823
+nes,Negotiation-based ConMit,9.0,98.09100419431823

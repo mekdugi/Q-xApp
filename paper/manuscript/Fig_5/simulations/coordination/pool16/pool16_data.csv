@@ -1,0 +1,20 @@
+method_key,method,pool_size,L_position,mean_percent,seeds,ci95_lower,ci95_upper,source,order_repetitions_per_network
+qxapp_p16,Q-xApp top-16,16,1.0,71.08502246656587,100,69.51808374006791,72.65196119306384,fig5_ue_order_nbhd_raw.csv,1
+qxapp_p16,Q-xApp top-16,16,1.5,96.36513059862214,100,95.71536635860825,97.01489483863604,fig5_ue_order_nbhd_raw.csv,1
+exact_topp_p16,Classical exact top-16,16,1.0,71.08502246656587,100,69.51808374006791,72.65196119306384,fig5_ue_order_nbhd_raw.csv,1
+exact_topp_p16,Classical exact top-16,16,1.5,96.36043074074831,100,95.71025118458012,97.01061029691651,fig5_ue_order_nbhd_raw.csv,1
+ue_order_nbhd_p16,"Sequential greedy + neighborhood, top-16",16,1.0,64.3792362766236,100,63.64141283897388,65.11705971427332,experiment/output/raw.csv:ue_order_id,20
+ue_order_nbhd_p16,"Sequential greedy + neighborhood, top-16",16,1.5,81.85399866579581,100,81.54722473617272,82.1607725954189,experiment/output/raw.csv:ue_order_id,20
+local_search_nbhd_p16,"Pair-swap refinement + neighborhood, top-16",16,1.0,65.02453950852329,100,63.350090251623584,66.698988765423,experiment/output/raw.csv:pairswap_local_search,20
+local_search_nbhd_p16,"Pair-swap refinement + neighborhood, top-16",16,1.5,89.04875572114265,100,88.44892419293215,89.64858724935316,experiment/output/raw.csv:pairswap_local_search,20
+fixed_priority_conmit,Fixed-priority ConMit,n/a,1.0,69.93297615278833,100,68.38647204643452,71.47948025914214,fig5_p16_ue_order_nbhd_aggregated.csv,1
+fixed_priority_conmit,Fixed-priority ConMit,n/a,1.5,85.88217310668117,100,85.16513866732467,86.59920754603766,fig5_p16_ue_order_nbhd_aggregated.csv,1
+negotiation_conmit,Negotiation-based ConMit,n/a,1.0,69.93297615278833,100,68.38647204643452,71.47948025914214,fig5_p16_ue_order_nbhd_aggregated.csv,1
+negotiation_conmit,Negotiation-based ConMit,n/a,2.0,87.22934437782781,100,86.5423093468592,87.91637940879643,fig5_p16_ue_order_nbhd_aggregated.csv,1
+negotiation_conmit,Negotiation-based ConMit,n/a,3.0,88.76434955047776,100,88.08123816153204,89.44746093942348,fig5_p16_ue_order_nbhd_aggregated.csv,1
+negotiation_conmit,Negotiation-based ConMit,n/a,4.0,90.55927515776895,100,89.88248248549085,91.23606783004705,fig5_p16_ue_order_nbhd_aggregated.csv,1
+negotiation_conmit,Negotiation-based ConMit,n/a,5.0,92.37308752028406,100,91.70170987051546,93.04446517005266,fig5_p16_ue_order_nbhd_aggregated.csv,1
+negotiation_conmit,Negotiation-based ConMit,n/a,6.0,94.4597204813798,100,93.85565566653214,95.06378529622746,fig5_p16_ue_order_nbhd_aggregated.csv,1
+negotiation_conmit,Negotiation-based ConMit,n/a,7.0,95.77730551047487,100,95.31658406093628,96.23802696001347,fig5_p16_ue_order_nbhd_aggregated.csv,1
+negotiation_conmit,Negotiation-based ConMit,n/a,8.0,96.6451157246201,100,96.35205625001369,96.9381751992265,fig5_p16_ue_order_nbhd_aggregated.csv,1
+negotiation_conmit,Negotiation-based ConMit,n/a,9.0,96.78677077378286,100,96.53116159517663,97.0423799523891,fig5_p16_ue_order_nbhd_aggregated.csv,1

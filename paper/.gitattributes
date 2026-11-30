@@ -1,0 +1,10 @@
+*/source/** -text
+*.woff2 binary
+*.qpy binary
+analysis/reproducibility/solver_snapshot/** -text -whitespace
+analysis/reproducibility/snapshots/** -text -whitespace
+analysis/reproducibility/fez/snapshot/** -text -whitespace
+analysis/reproducibility/fez/reference/** -text -whitespace
+analysis/reproducibility/fez/requirements-windows-lock.txt -text -whitespace
+analysis/reproducibility/**/*.qpy binary
+analysis/pool_sweep/** -text -whitespace

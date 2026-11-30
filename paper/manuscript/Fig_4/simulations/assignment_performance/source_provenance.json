@@ -1,0 +1,76 @@
+{
+  "repo_commit": "53d76c981ec89f6a24865c22656e806cf21533e2",
+  "files": [
+    {
+      "local_name": "dqna_qos.py",
+      "repo_path": "flexric/xApp/dqna_qos.py",
+      "git_blob_sha": "831513e6b3b7921d0901468efd9dd8a69af4605d",
+      "sha256": "dfc9c0a22c2ac79fd34d9c9459bcd7c5721ff6c77012e61a9e18a8dad6297f0e",
+      "byte_exact": true
+    },
+    {
+      "local_name": "dqna_42.py",
+      "repo_path": "flexric/xApp/dqna_42.py",
+      "git_blob_sha": "4156b6f749d0bf58cca9248521b5e294305d85f8",
+      "sha256": "d81145b77db8ff8c6b97e18b0c43f61879fb32749f7594f3e4853bd3ae95d596",
+      "byte_exact": true
+    },
+    {
+      "local_name": "validate_nes_suite.py",
+      "repo_path": "scripts/validate_nes_suite.py",
+      "git_blob_sha": "00ea77fbb66c258edca4e89f5487f9b0e6fbb09d",
+      "sha256": "cbda85fef68fe219fb4175c9e246d8303cdfb3e2788417969a72ed42d36ab72c",
+      "byte_exact": true
+    },
+    {
+      "local_name": "validate_qos_exhaustive.py",
+      "repo_path": "scripts/validate_qos_exhaustive.py",
+      "git_blob_sha": "b1fea939f59575e612ecc2209a63b5606873f1b4",
+      "sha256": "433b4e959ad8cf667d05bb303f9e59c02ab9e795a70e24381ff7a8b3888cf871",
+      "byte_exact": true
+    },
+    {
+      "local_name": "validate_dqna_ts.py",
+      "repo_path": "paper/manuscript/Fig_4/simulations/assignment_performance/source/validate_dqna_ts.py",
+      "git_blob_sha": "26fe5b04603607290cec4def95fdc215b27c3344",
+      "sha256": "ad0065bae5197379d2b6533d0cf28151f90599759ea0ec93df6c3ad8bc86626c",
+      "byte_exact": true
+    },
+    {
+      "local_name": "snapshot_dqna_ts.py",
+      "repo_path": "paper/manuscript/Fig_4/simulations/assignment_performance/source/snapshot_dqna_ts.py",
+      "git_blob_sha": "6ebf26156bc630dc88367dedcbed9489b3d7bab9",
+      "sha256": "f494a86ea5965841bfd59c221d62e44feb1dc8571c36413164006f5980a98cbf",
+      "byte_exact": true
+    },
+    {
+      "local_name": "adaptive_protocol.json",
+      "repo_path": "paper/manuscript/Fig_4/simulations/assignment_performance/source/adaptive_protocol.json",
+      "git_blob_sha": "1c0a0a6f114d8e3998ae2f68679ce60ea0b655ba",
+      "sha256": "d2d375a2e00abfd49a73c5ecc3ebba5ae1b8603bb0cb4ab880d4cdcd550d1fed",
+      "byte_exact": true
+    },
+    {
+      "local_name": "adaptive_refdefault.csv",
+      "repo_path": "paper/manuscript/Fig_4/simulations/assignment_performance/source/adaptive_refdefault.csv",
+      "git_blob_sha": "51463aa04bb2ce03590e61057d1b6ca3eb4d210e",
+      "sha256": "5aee13ef39e1d6ccf8b88a29890f894b2b5102d50f608974949239ba77acac77",
+      "byte_exact": true
+    },
+    {
+      "local_name": "ts_reference_per_input.csv",
+      "repo_path": "paper/manuscript/Fig_4/simulations/assignment_performance/source/ts_reference_per_input.csv",
+      "git_blob_sha": "ac22e34a4b17ca46b70aefb21400f4290489a64d",
+      "sha256": "8016a2f1d7e4e72e2a9d7948742a7686229bb5604d1e50cd6a0c3cfb26f451cf",
+      "byte_exact": true
+    },
+    {
+      "local_name": "ts_holdout_run.py",
+      "repo_path": "paper/manuscript/Fig_4/simulations/assignment_performance/source/ts_holdout_run.py",
+      "repo_commit": "a864127e39d5f1c741cedbaf660dedf5689f7192",
+      "git_blob_sha": "c505760e3c7e213d539b2c5cbf09ef008a11361f",
+      "sha256": "5fa1a5961313162fcd876557e1034cb7b60437c0319e9b5630b90cdfbeecc8a8",
+      "byte_exact": true
+    }
+  ]
+}

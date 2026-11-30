@@ -1,0 +1,158 @@
+{
+ "TS": {
+  "circuit_only": {
+   "12.5": [
+    18.11,
+    19
+   ],
+   "50.0": [
+    39.6,
+    40
+   ]
+  },
+  "with_encoding_decoding": {
+   "12.5": [
+    18.83,
+    19
+   ],
+   "50.0": [
+    40.2,
+    41
+   ]
+  },
+  "terms_us": [
+   {
+    "x": 20,
+    "encoding": 0.1456,
+    "circuit": 2.4355363510019576,
+    "decoding": 0.029848,
+    "hungarian": 2.912
+   },
+   {
+    "x": 30,
+    "encoding": 0.31122,
+    "circuit": 4.024606015402911,
+    "decoding": 0.050232,
+    "hungarian": 9.828
+   },
+   {
+    "x": 100,
+    "encoding": 3.2032,
+    "circuit": 17.2509835444961,
+    "decoding": 0.20384,
+    "hungarian": 364.0
+   },
+   {
+    "x": 1000,
+    "encoding": 310.492,
+    "circuit": 252.25607069254193,
+    "decoding": 2.5844,
+    "hungarian": 364000.0
+   }
+  ]
+ },
+ "QoS-RA": {
+  "circuit_only": {
+   "12.5": [
+    21.17,
+    22
+   ],
+   "50.0": [
+    43.93,
+    44
+   ]
+  },
+  "with_encoding_decoding": {
+   "12.5": [
+    21.61,
+    22
+   ],
+   "50.0": [
+    44.14,
+    45
+   ]
+  },
+  "terms_us": [
+   {
+    "x": 20,
+    "encoding": 0.125944,
+    "circuit": 3.240862885001347,
+    "decoding": 0.004732,
+    "hungarian": 2.912
+   },
+   {
+    "x": 30,
+    "encoding": 0.187824,
+    "circuit": 5.078268999445821,
+    "decoding": 0.004732,
+    "hungarian": 9.828
+   },
+   {
+    "x": 100,
+    "encoding": 0.6209840000000001,
+    "circuit": 18.81255500993477,
+    "decoding": 0.00546,
+    "hungarian": 364.0
+   },
+   {
+    "x": 1000,
+    "encoding": 6.190184,
+    "circuit": 216.0235541937775,
+    "decoding": 0.006552,
+    "hungarian": 364000.0
+   }
+  ]
+ },
+ "NES": {
+  "circuit_only": {
+   "12.5": [
+    26.08,
+    27
+   ],
+   "50.0": [
+    57.29,
+    58
+   ]
+  },
+  "with_encoding_decoding": {
+   "12.5": [
+    26.6,
+    27
+   ],
+   "50.0": [
+    57.52,
+    58
+   ]
+  },
+  "terms_us": [
+   {
+    "x": 20,
+    "encoding": 0.1456,
+    "circuit": 4.62552449963173,
+    "decoding": 0.029848,
+    "hungarian": 2.912
+   },
+   {
+    "x": 30,
+    "encoding": 0.2184,
+    "circuit": 7.693180423193205,
+    "decoding": 0.044408,
+    "hungarian": 9.828
+   },
+   {
+    "x": 100,
+    "encoding": 0.728,
+    "circuit": 33.638973758362354,
+    "decoding": 0.146328,
+    "hungarian": 364.0
+   },
+   {
+    "x": 1000,
+    "encoding": 7.28,
+    "circuit": 498.8750034473375,
+    "decoding": 1.456728,
+    "hungarian": 364000.0
+   }
+  ]
+ }
+}

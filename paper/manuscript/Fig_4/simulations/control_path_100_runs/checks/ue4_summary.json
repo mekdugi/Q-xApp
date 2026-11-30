@@ -1,0 +1,8 @@
+{
+  "runs": 100,
+  "matrices": 1500,
+  "imsi4_measurement_rows": 6900,
+  "matches_mean": 0,
+  "stale": 0,
+  "threshold_boundary": 0
+}
